@@ -1,5 +1,8 @@
 # Vercel Deployment Plan — JobTrack
 
+> **Update UAS:** gunakan **dua project Vercel** — frontend (Root Directory `frontend`)
+> dan backend API (Root Directory `backend`). Lihat `docs/uas/deployment.md`.
+
 > Plan hosting utama. Berpasangan dengan `supabase.md` (backend) dan `docker.md` (requirement UTS).
 
 ## 1. Status dan Hubungan dengan Requirement
