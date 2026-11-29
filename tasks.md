@@ -726,11 +726,11 @@ Posisi file:
 ### F-13 — Backend regression + seed final
 - **Depends on:** F-06–F-12, H-10 (seed notifikasi)
 - **Branch:** `test_backend-regression/04-12-2026`
-- **Status 29 Nov:** sebagian — seed app_logs + 4 sample log ditambahkan, 27 test backend lulus, `npm audit` 0 vulnerability (Zod 4.6.7). `supabase db reset/test db` belum bisa dijalankan karena Docker tidak tersedia; cloud migration menunggu service role/link.
+- **Status 29 Nov:** seed + migration + RLS test sudah lulus di GitHub Actions (job Supabase: `db reset` + `test db` pass). Cloud seed masih menunggu service role/link.
 - **Langkah:**
   - [x] Update `backend/supabase/seed.sql`: akun demo, jobs, applications, saved jobs, app_logs contoh.
   - [ ] Masukkan seed notifikasi dari `backend/supabase/seed_notifications.sql` (H-10) ke `seed.sql` setelah Hanif selesai.
-  - [ ] Lokal (butuh Docker): `supabase db reset` + `supabase test db` (pgTAP).
+  - [x] Lokal/CI (Docker): `supabase db reset` + `supabase test db` (pgTAP) — pass di GitHub Actions.
   - [ ] Cloud: `supabase link --project-ref <ref>` → `supabase db push` → jalankan seed via SQL editor/service role (jangan `db reset` cloud).
   - [x] Jalankan semua unit/integration test backend — 27 test lulus.
   - [x] Cek `npm audit` — 0 vulnerability setelah upgrade Zod.
@@ -953,7 +953,7 @@ Posisi file:
 ### F-14 — GitHub Actions `ci.yml`
 - **Depends on:** F-03 (backend), F-06 (frontend stabil)
 - **Branch:** `ci_github-actions/04-12-2026`
-- **Status 29 Nov:** config selesai — `ci.yml` valid, 27 test backend + 36 test frontend + build lulus lokal. Screenshot run & branch protection menunggu push ke GitHub.
+- **Status 29 Nov:** CI run #1 hijau — frontend, backend, Supabase pass. Screenshot tersimpan di `docs/uas/evidence/`. Vercel preview masih fail karena Root Directory project belum diubah.
 - **Langkah:**
   - [x] `.github/workflows/ci.yml`:
     - Trigger: `push` ke `main`, semua `pull_request`.
@@ -967,7 +967,7 @@ Posisi file:
   - [x] **CD:** Vercel Git integration + deploy hook opsional di job `deploy`.
   - [x] Dokumentasikan alur **CI → CD** di `docs/uas/ci-cd.md`.
   - [x] Tambah badge CI di README.
-  - [ ] Screenshot pipeline hijau + PR checks + deployment Vercel (setelah push).
+  - [x] Screenshot pipeline hijau + PR checks (`04`, `05`, `06`) — Vercel deployment screenshot menunggu root directory.
 - **Acceptance:** PR menampilkan check hijau; merge diblokir kalau CI gagal.
 - **Commit:** `ci: tambah workflow github actions build lint test`
 - **Evidence:** `docs/uas/evidence/04-ci-workflow.png`, `05-ci-run-green.png`, `06-pr-checks.png`.
@@ -1040,7 +1040,7 @@ Posisi file:
   - [x] Slide 5 Deployment: diagram arsitektur, env, URL placeholder, daftar screenshot.
   - [x] Slide 6 Logging: alur custom logger, schema, 3 kasus debugging.
   - [x] Simpan materi di `docs/presentation/uas-slide-outline.md` dan link dari `docs/uas/README.md`.
-  - [ ] Ambil screenshot asli: pipeline, Vercel, `/admin/logs`.
+  - [~] Screenshot asli: pipeline + PR checks sudah (`04`–`06`); Vercel + `/admin/logs` menunggu deploy/service role.
   - [ ] Review deck bersama Hanif; pastikan tidak ada placeholder.
 - **Acceptance:** slide 4–6 punya bukti asli dari aplikasi yang berjalan; Hanif bisa langsung memakai.
 - **Commit:** `docs: tambah materi teknis ppt uas`
@@ -1329,9 +1329,9 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 - **F-11 (API docs):** OpenAPI + Swagger UI + 23 test. Commit `7ff5106`.
 - **F-12 (logging):** `app_logs`, custom logger, request logger, admin logs, redaction test. Commit `33eddba`.
 - **F-13 (seed/regression):** sample app_logs, 27 test, audit 0 vulnerability (Zod 4.6.7). Commit `ea7a8a4`.
-- **F-14 (CI/CD):** `ci.yml` frontend/backend/supabase/deploy, badge, docs. Commit `84b8163`.
-- **F-15 (deployment):** env example, `vercel.json`, deployment docs, README. Commit `d20c083`.
-- **F-16 (PPT teknis):** slide 4–6 + handoff. Commit `ae14a6b`.
+- **F-14 (CI/CD):** `ci.yml` frontend/backend/supabase/deploy, badge, docs. Commit `84b8163`. **CI run #1 hijau** (frontend 1m22s, backend 27s, Supabase 1m36s); screenshot `04`–`06`.
+- **F-15 (deployment):** env example, `vercel.json`, deployment docs, README. Commit `d20c083`. Vercel preview masih fail karena Root Directory project belum diubah.
+- **F-16 (PPT teknis):** slide 4–6 + handoff. Commit `ae14a6b`; screenshot pipeline sudah, Vercel/log menunggu.
 
 ### Crosscheck Farid vs Ketentuan UAS (29 Nov 2026)
 
