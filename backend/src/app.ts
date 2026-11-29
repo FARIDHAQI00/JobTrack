@@ -8,6 +8,7 @@ import {
   notFoundHandler,
 } from "./middleware/error-handler";
 import { requestId } from "./middleware/request-id";
+import { registerFeatureRoutes } from "./modules";
 import authRoutes from "./routes/auth.routes";
 
 const app = express();
@@ -47,6 +48,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/auth", authRoutes);
+registerFeatureRoutes(app);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
