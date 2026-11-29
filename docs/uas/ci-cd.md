@@ -2,6 +2,15 @@
 
 Workflow: `.github/workflows/ci.yml`
 
+## Status 29 Nov 2026
+
+- PR: https://github.com/FARIDHAQI00/JobTrack/pull/9
+- CI run hijau: https://github.com/FARIDHAQI00/JobTrack/actions/runs/46267436109
+  - Frontend: pass (1m 0s)
+  - Backend: pass (16s)
+  - Supabase migration + RLS: pass (1m 45s)
+- Vercel preview masih **fail** karena Root Directory project belum diubah ke `frontend`.
+
 ## Trigger
 
 - `push` ke `main`

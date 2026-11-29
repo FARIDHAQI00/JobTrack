@@ -1330,8 +1330,8 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 - **F-11 (API docs):** OpenAPI + Swagger UI + 23 test. Commit `7ff5106`.
 - **F-12 (logging):** `app_logs`, custom logger, request logger, admin logs, redaction test. Commit `33eddba`.
 - **F-13 (seed/regression):** sample app_logs, 27 test, audit 0 vulnerability (Zod 4.6.7). Commit `ea7a8a4`.
-- **F-14 (CI/CD):** `ci.yml` frontend/backend/supabase/deploy, badge, docs. Commit `84b8163`. **CI run #1 hijau** (frontend 1m22s, backend 27s, Supabase 1m36s); screenshot `04`–`06`.
-- **F-15 (deployment):** env example, `vercel.json`, deployment docs, README. Commit `d20c083`. Vercel preview masih fail karena Root Directory project belum diubah.
+- **F-14 (CI/CD):** `ci.yml` frontend/backend/supabase/deploy, badge, docs. Commit `84b8163`. **CI hijau** di PR #9 (frontend 1m0s, backend 16s, Supabase 1m45s); screenshot `04`–`06`. Run: `https://github.com/FARIDHAQI00/JobTrack/actions/runs/46267436109`.
+- **F-15 (deployment):** env example, `vercel.json`, deployment docs, README. Commit `d20c083`. Vercel preview masih fail karena Root Directory project belum diubah; PR: `https://github.com/FARIDHAQI00/JobTrack/pull/9`.
 - **F-16 (PPT teknis):** slide 4–6 + handoff. Commit `ae14a6b`; screenshot pipeline sudah, Vercel/log menunggu.
 
 ### Crosscheck Farid vs Ketentuan UAS (29 Nov 2026)

@@ -1,5 +1,12 @@
 # Deployment — Vercel + Supabase
 
+## Status 29 Nov 2026
+
+- Vercel preview PR #9 **fail** karena Root Directory project masih root.
+- **Fix wajib:** Vercel → project JobTrack → Settings → General → Root Directory → `frontend` → Save → Redeploy.
+- Buat project Vercel kedua untuk backend dengan Root Directory `backend`.
+- Isi `SUPABASE_SERVICE_ROLE_KEY` di backend (Supabase → Project Settings → API) sebelum seed cloud/log/storage.
+
 ## Topologi
 
 ```text
