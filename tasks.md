@@ -557,7 +557,7 @@ Posisi file:
 
 ### F-04 — Supabase client + auth middleware + role guard
 - **Branch:** `feat_backend-auth/30-11-2026`
-- **Status 29 Nov:** selesai — 401 tanpa token, 401 token invalid, 403 role salah; lint/typecheck/test/build lulus.
+- **Status 29 Nov:** selesai — 401 tanpa token, 401 token invalid, 403 role salah; lint/typecheck/test/build lulus. Path token valid belum teruji karena akun demo belum ada.
 - **Langkah:**
   - [x] `backend/src/lib/supabase.ts`: `createUserClient(accessToken)` (anon key + Authorization) dan `createAdminClient()` (service role, server-only).
   - [x] `backend/src/middleware/auth.ts`: `requireAuth` verifikasi `supabase.auth.getUser(token)`, ambil profile + role, attach `req.user`.
@@ -599,6 +599,7 @@ Posisi file:
 - **Commit:** `refactor: salin domain repository dan service ke backend`
 
 ### F-07 — Endpoint jobs
+- **Depends on:** F-06
 - **Branch:** `feat_backend-jobs/01-12-2026`
 - **Langkah:**
   - [ ] `GET /jobs` dengan filter `q`, `category`, `location`, `employmentType`, `status`, pagination.
@@ -612,6 +613,7 @@ Posisi file:
 - **Commit:** `feat: tambah endpoint jobs dan employer jobs`
 
 ### F-08 — Endpoint applications
+- **Depends on:** F-06, F-07
 - **Branch:** `feat_backend-applications/01-12-2026`
 - **Langkah:**
   - [ ] `POST /seeker/jobs/:id/apply` (cover letter opsional, cek OPEN, cek duplikat).
@@ -623,6 +625,7 @@ Posisi file:
 - **Commit:** `feat: tambah endpoint applications dan status kandidat`
 
 ### F-09 — Endpoint saved jobs, profil, company
+- **Depends on:** F-06
 - **Branch:** `feat_backend-profiles/02-12-2026`
 - **Langkah:**
   - [ ] `GET/POST/DELETE /seeker/saved-jobs`.
@@ -633,6 +636,7 @@ Posisi file:
 - **Commit:** `feat: tambah endpoint profil dan saved jobs`
 
 ### F-10 — Endpoint dashboard agregasi
+- **Depends on:** F-07, F-08, F-09
 - **Branch:** `feat_backend-dashboards/02-12-2026`
 - **Langkah:**
   - [ ] `GET /seeker/dashboard`: profil, statistik lamaran, lamaran terbaru, saved jobs.
@@ -642,6 +646,7 @@ Posisi file:
 - **Commit:** `feat: tambah endpoint agregasi dashboard`
 
 ### F-11 — API docs + backend tests
+- **Depends on:** F-07, F-08, F-09, F-10
 - **Branch:** `feat_backend-openapi/03-12-2026`
 - **Langkah:**
   - [ ] Tulis `backend/openapi.yaml` untuk semua endpoint.
@@ -695,26 +700,31 @@ Posisi file:
 **7C — Logging & regression backend (Farid)**
 
 ### F-12 — Custom logger + endpoint logs
+- **Depends on:** F-05 (error handler), F-06 (services)
 - **Branch:** `feat_backend-logging/04-12-2026`
 - **Langkah:**
   - [ ] Migrasi tabel `app_logs` (`id`, `level`, `event`, `message`, `request_id`, `user_id`, `role`, `method`, `path`, `status_code`, `duration_ms`, `metadata`, `created_at`).
   - [ ] Index `created_at desc`, `level`, `event`, `request_id`.
   - [ ] RLS: tidak ada akses untuk anon/authenticated; hanya service role.
   - [ ] `backend/src/lib/logger.ts`: level debug/info/warn/error/fatal, JSON stdout, redaction (`password`, `token`, `authorization`, `service_role`, signed URL), fire-and-forget insert ke `app_logs`.
+  - [ ] Fallback ke stdout bila service role/DB gagal; logging tidak boleh memblokir request.
   - [ ] Request logger middleware: log `api.request` + status + durasi.
   - [ ] Error handler: log `api.error` + stack + request ID.
   - [ ] Log event domain: `auth.login.failed`, `job.created`, `application.created`, `application.status_changed`, `cv.uploaded`, `cv.downloaded`, `notification.created`.
   - [ ] `GET /admin/logs` + `GET /admin/logs/:id` (admin email allowlist), filter level/event/date/pagination.
   - [ ] Retention: endpoint `DELETE /admin/logs?before=` atau catatan cron (opsional).
+  - [ ] Tulis `docs/uas/logging.md`: arsitektur, schema `app_logs`, level, redaction, retention, dan tautan 3 kasus debugging.
 - **Acceptance:** setiap request punya row log; error punya stack; admin bisa filter; user biasa 403.
 - **Commit:** `feat: tambah custom logger dan endpoint logs`
 
 ### F-13 — Backend regression + seed final
+- **Depends on:** F-06–F-12, H-10 (seed notifikasi)
 - **Branch:** `test_backend-regression/04-12-2026`
 - **Langkah:**
   - [ ] Update `backend/supabase/seed.sql`: akun demo, jobs, applications, app_logs contoh.
   - [ ] Masukkan seed notifikasi dari `backend/supabase/seed_notifications.sql` (H-10) ke `seed.sql` setelah Hanif selesai.
-  - [ ] Jalankan `supabase db reset` + `supabase test db` (pgTAP).
+  - [ ] Lokal (butuh Docker): `supabase db reset` + `supabase test db` (pgTAP).
+  - [ ] Cloud: `supabase link --project-ref <ref>` → `supabase db push` → jalankan seed via SQL editor/service role (jangan `db reset` cloud).
   - [ ] Jalankan semua unit/integration test backend.
   - [ ] Cek `npm audit` (minimal catat temuan high/critical).
 - **Acceptance:** seed reset bersih; RLS test lulus; test backend hijau.
@@ -934,6 +944,7 @@ Posisi file:
 ## 10. Phase 4 — CI/CD (Farid)
 
 ### F-14 — GitHub Actions `ci.yml`
+- **Depends on:** F-03 (backend), F-06 (frontend stabil)
 - **Branch:** `ci_github-actions/04-12-2026`
 - **Langkah:**
   - [ ] `.github/workflows/ci.yml`:
@@ -945,8 +956,10 @@ Posisi file:
     - Env dummy untuk build frontend (API URL + Supabase dummy) dan backend.
   - [ ] Pastikan build frontend tidak memanggil API saat build (gunakan `dynamic = "force-dynamic"` untuk halaman data).
   - [ ] Branch protection: require PR + 1 review + status check.
+  - [ ] **CD:** hubungkan Vercel Git integration — production dari `main`, preview dari PR; opsional deploy hook setelah CI hijau.
+  - [ ] Dokumentasikan alur **CI → CD** di `docs/uas/ci-cd.md`.
   - [ ] Tambah badge CI di README.
-  - [ ] Screenshot pipeline hijau + PR checks.
+  - [ ] Screenshot pipeline hijau + PR checks + deployment Vercel.
 - **Acceptance:** PR menampilkan check hijau; merge diblokir kalau CI gagal.
 - **Commit:** `ci: tambah workflow github actions build lint test`
 - **Evidence:** `docs/uas/evidence/04-ci-workflow.png`, `05-ci-run-green.png`, `06-pr-checks.png`.
@@ -988,6 +1001,7 @@ Posisi file:
 ## 12. Phase 6 — Deployment (Farid + Hanif)
 
 ### F-15 — Deploy frontend + backend ke Vercel
+- **Depends on:** F-12, F-14, H-08, H-10, H-12
 - **Branch:** `chore_deploy-vercel/05-12-2026`
 - **Langkah:**
   - [ ] Supabase: pastikan migrasi + seed + storage bucket + auth URL sudah benar.
@@ -996,6 +1010,7 @@ Posisi file:
   - [ ] Vercel project **frontend**: env `NEXT_PUBLIC_API_URL` (URL backend production), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
   - [ ] Vercel project **backend**: env `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN` (URL frontend production + localhost), `ADMIN_EMAILS`, `LOG_LEVEL`.
   - [ ] Backend `vercel.json`: region `sin1`, rewrite ke `/api`.
+  - [ ] Uji `vercel dev` di `backend/` (rewrite + Express + `/health`) sebelum deploy production.
   - [ ] CORS: `CORS_ORIGIN` = URL frontend production + localhost; test preflight.
   - [ ] Deploy production dari `main`; cek `/health`, `/docs`, `/openapi.json`.
   - [ ] Review modul backend fitur baru H-08/H-10: route terdaftar di `backend/src/modules/index.ts`, schema/CORS/API contract sesuai.
@@ -1009,7 +1024,7 @@ Posisi file:
 ### F-16 — Materi teknis PPT & evidence (slide 4–6)
 - **Owner:** Farid
 - **Branch:** `docs_ppt-teknis/05-12-2026`
-- **Depends on:** F-12 (logging), F-14 (CI/CD), F-15 (deployment)
+- **Depends on:** F-12 (logging), F-14 (CI/CD), F-15 (deployment), H-12 (log viewer UI), H-18–H-20 (layout slide)
 - **Langkah:**
   - [ ] Slide 4 CI/CD: cuplikan `ci.yml`, screenshot pipeline hijau, screenshot PR checks/branch protection.
   - [ ] Slide 5 Deployment: screenshot 2 project Vercel, live URL frontend, API `/health`, diagram arsitektur.
