@@ -1197,6 +1197,7 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 | `15-commits-farid.png` | Commit/branch Farid | Farid | [ ] |
 | `16-commits-hanif.png` | Commit/branch Hanif | Hanif | [ ] |
 | `17-demo-rehearsal.png` | Latihan demo | Hanif | [ ] |
+| `18-api-docs.png` | Swagger UI `/docs` | Farid | [x] |
 | `uas-presentation.pdf` | Deck final | Hanif | [ ] |
 
 ---

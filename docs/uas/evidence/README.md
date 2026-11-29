@@ -19,6 +19,7 @@ Simpan screenshot di folder ini dengan nama file dari `tasks.md` §15:
 - `15-commits-farid.png`
 - `16-commits-hanif.png`
 - `17-demo-rehearsal.png`
+- `18-api-docs.png`
 - `uas-presentation.pdf`
 
 Jangan menyimpan secret/token di screenshot. Masking nilai environment sebelum upload.
