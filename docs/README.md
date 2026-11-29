@@ -7,7 +7,8 @@ docs/
 ├── phase-0/     # scope lock, keputusan proyek, manual actions
 ├── backlog/     # initial backlog + sprint plan + CSV import Jira
 ├── sprint/      # (dibuat saat sprint) notes planning/review/retro
-└── evidence/    # (dibuat saat sprint) screenshot Jira, Vercel, Supabase, QA
+├── uas/         # dokumen teknis UAS + evidence (api, logging, ci-cd, deployment)
+└── evidence/    # screenshot UTS (Jira, Vercel, Supabase, QA)
 ```
 
 Catatan:
