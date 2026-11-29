@@ -653,12 +653,13 @@ Posisi file:
 ### F-11 — API docs + backend tests
 - **Depends on:** F-07, F-08, F-09, F-10
 - **Branch:** `feat_backend-openapi/03-12-2026`
+- **Status 29 Nov:** selesai — `openapi.yaml` + Swagger UI `/docs` + `/openapi.json`; 23 test lulus; build sukses.
 - **Langkah:**
-  - [ ] Tulis `backend/openapi.yaml` untuk semua endpoint.
-  - [ ] Serve Swagger UI di `/docs` dan spec di `/openapi.json`.
-  - [ ] Unit test service (job, application, notification, logger redaction).
-  - [ ] Integration test ringan dengan Supertest (health, auth 401, validasi 400).
-  - [ ] `npm run lint`, `typecheck`, `test`, `build` bersih.
+  - [x] Tulis `backend/openapi.yaml` untuk semua endpoint.
+  - [x] Serve Swagger UI di `/docs` dan spec di `/openapi.json`.
+  - [x] Unit test service (job, application, notification, logger redaction).
+  - [x] Integration test ringan dengan Supertest (health, auth 401, validasi 400, docs).
+  - [x] `npm run lint`, `typecheck`, `test`, `build` bersih.
 - **Acceptance:** `/docs` bisa dibuka; test lulus; coverage service utama.
 - **Commit:** `docs: tambah openapi dan test backend`
 

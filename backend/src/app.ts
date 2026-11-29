@@ -2,7 +2,9 @@ import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env";
+import { openApiDocument } from "./lib/openapi";
 import {
   errorHandler,
   notFoundHandler,
@@ -71,6 +73,11 @@ app.use("/employer/applications", employerApplicationsRoutes);
 app.use("/employer/profile", employerProfileRoutes);
 app.use("/companies", companiesRoutes);
 registerFeatureRoutes(app);
+
+app.get("/openapi.json", (_req, res) => {
+  res.status(200).json(openApiDocument);
+});
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openApiDocument));
 
 app.use(notFoundHandler);
 app.use(errorHandler);
