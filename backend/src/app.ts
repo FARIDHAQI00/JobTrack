@@ -7,6 +7,7 @@ import express, {
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { env } from "./config/env";
+import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
@@ -42,6 +43,8 @@ app.get("/health", (_req, res) => {
     version: "0.1.0",
   });
 });
+
+app.use("/auth", authRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
