@@ -726,13 +726,14 @@ Posisi file:
 ### F-13 — Backend regression + seed final
 - **Depends on:** F-06–F-12, H-10 (seed notifikasi)
 - **Branch:** `test_backend-regression/04-12-2026`
+- **Status 29 Nov:** sebagian — seed app_logs + 4 sample log ditambahkan, 27 test backend lulus, `npm audit` 0 vulnerability (Zod 4.6.7). `supabase db reset/test db` belum bisa dijalankan karena Docker tidak tersedia; cloud migration menunggu service role/link.
 - **Langkah:**
-  - [ ] Update `backend/supabase/seed.sql`: akun demo, jobs, applications, app_logs contoh.
+  - [x] Update `backend/supabase/seed.sql`: akun demo, jobs, applications, saved jobs, app_logs contoh.
   - [ ] Masukkan seed notifikasi dari `backend/supabase/seed_notifications.sql` (H-10) ke `seed.sql` setelah Hanif selesai.
   - [ ] Lokal (butuh Docker): `supabase db reset` + `supabase test db` (pgTAP).
   - [ ] Cloud: `supabase link --project-ref <ref>` → `supabase db push` → jalankan seed via SQL editor/service role (jangan `db reset` cloud).
-  - [ ] Jalankan semua unit/integration test backend.
-  - [ ] Cek `npm audit` (minimal catat temuan high/critical).
+  - [x] Jalankan semua unit/integration test backend — 27 test lulus.
+  - [x] Cek `npm audit` — 0 vulnerability setelah upgrade Zod.
 - **Acceptance:** seed reset bersih; RLS test lulus; test backend hijau.
 - **Commit:** `test: perbarui seed dan regression test backend`
 
