@@ -10,5 +10,6 @@ Folder ini berisi artefak teknis UAS:
 | `deployment.md` | Vercel frontend + backend, env, smoke test, rollback | F-15 |
 | `debugging-cases.md` | 1–3 kasus debugging dengan bukti log | S-03 |
 | `evidence/` | Screenshot bukti untuk PPT | F-16 / H-15 |
+| `../presentation/uas-slide-outline.md` | Materi teknis slide 4–6 + handoff | F-16 |
 
 > Jangan menyimpan secret, token, atau isi `.env` di folder ini.

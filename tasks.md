@@ -1034,11 +1034,13 @@ Posisi file:
 - **Owner:** Farid
 - **Branch:** `docs_ppt-teknis/05-12-2026`
 - **Depends on:** F-12 (logging), F-14 (CI/CD), F-15 (deployment), H-12 (log viewer UI), H-18–H-20 (layout slide)
+- **Status 29 Nov:** konten teknis slide 4–6 selesai di `docs/presentation/uas-slide-outline.md`; screenshot asli menunggu push/deploy/service role.
 - **Langkah:**
-  - [ ] Slide 4 CI/CD: cuplikan `ci.yml`, screenshot pipeline hijau, screenshot PR checks/branch protection.
-  - [ ] Slide 5 Deployment: screenshot 2 project Vercel, live URL frontend, API `/health`, diagram arsitektur.
-  - [ ] Slide 6 Logging: screenshot `/admin/logs`, tabel `app_logs`, 3 kasus debugging (S-03).
-  - [ ] Simpan screenshot ke `docs/uas/evidence/` dan kirim ke Hanif.
+  - [x] Slide 4 CI/CD: alur, cuplikan `ci.yml`, daftar screenshot.
+  - [x] Slide 5 Deployment: diagram arsitektur, env, URL placeholder, daftar screenshot.
+  - [x] Slide 6 Logging: alur custom logger, schema, 3 kasus debugging.
+  - [x] Simpan materi di `docs/presentation/uas-slide-outline.md` dan link dari `docs/uas/README.md`.
+  - [ ] Ambil screenshot asli: pipeline, Vercel, `/admin/logs`.
   - [ ] Review deck bersama Hanif; pastikan tidak ada placeholder.
 - **Acceptance:** slide 4–6 punya bukti asli dari aplikasi yang berjalan; Hanif bisa langsung memakai.
 - **Commit:** `docs: tambah materi teknis ppt uas`
