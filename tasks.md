@@ -953,20 +953,21 @@ Posisi file:
 ### F-14 — GitHub Actions `ci.yml`
 - **Depends on:** F-03 (backend), F-06 (frontend stabil)
 - **Branch:** `ci_github-actions/04-12-2026`
+- **Status 29 Nov:** config selesai — `ci.yml` valid, 27 test backend + 36 test frontend + build lulus lokal. Screenshot run & branch protection menunggu push ke GitHub.
 - **Langkah:**
-  - [ ] `.github/workflows/ci.yml`:
+  - [x] `.github/workflows/ci.yml`:
     - Trigger: `push` ke `main`, semua `pull_request`.
     - Job `frontend`: `npm ci`, `lint`, `typecheck`, `test`, `build` (working-directory `frontend`).
     - Job `backend`: `npm ci`, `lint`, `typecheck`, `test`, `build` (working-directory `backend`).
-    - Job `supabase`: setup CLI, `supabase start`, `supabase db reset`, `supabase test db` (opsional tapi nilai plus).
+    - Job `supabase`: setup CLI, `supabase start`, `supabase db reset`, `supabase test db` (`continue-on-error`, bonus).
     - Cache npm + concurrency cancel-in-progress.
-    - Env dummy untuk build frontend (API URL + Supabase dummy) dan backend.
-  - [ ] Pastikan build frontend tidak memanggil API saat build (gunakan `dynamic = "force-dynamic"` untuk halaman data).
-  - [ ] Branch protection: require PR + 1 review + status check.
-  - [ ] **CD:** hubungkan Vercel Git integration — production dari `main`, preview dari PR; opsional deploy hook setelah CI hijau.
-  - [ ] Dokumentasikan alur **CI → CD** di `docs/uas/ci-cd.md`.
-  - [ ] Tambah badge CI di README.
-  - [ ] Screenshot pipeline hijau + PR checks + deployment Vercel.
+    - Env dummy untuk build frontend dan backend.
+  - [x] Build frontend tidak memanggil API saat build (halaman data dynamic).
+  - [ ] Branch protection: require PR + 1 review + status check (manual GitHub settings).
+  - [x] **CD:** Vercel Git integration + deploy hook opsional di job `deploy`.
+  - [x] Dokumentasikan alur **CI → CD** di `docs/uas/ci-cd.md`.
+  - [x] Tambah badge CI di README.
+  - [ ] Screenshot pipeline hijau + PR checks + deployment Vercel (setelah push).
 - **Acceptance:** PR menampilkan check hijau; merge diblokir kalau CI gagal.
 - **Commit:** `ci: tambah workflow github actions build lint test`
 - **Evidence:** `docs/uas/evidence/04-ci-workflow.png`, `05-ci-run-green.png`, `06-pr-checks.png`.

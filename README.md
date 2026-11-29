@@ -1,5 +1,7 @@
 # JobTrack
 
+[![CI](https://github.com/FARIDHAQI00/JobTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/FARIDHAQI00/JobTrack/actions/workflows/ci.yml)
+
 Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**: mencari lowongan, melamar, mengelola lowongan, sampai memantau status rekrutmen.
 
 | Informasi | Nilai |
