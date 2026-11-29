@@ -2,14 +2,14 @@
 
 > **Status:** sedang dikerjakan — F-01…F-05 selesai (29 Nov 2026)
 > **Tanggal disusun:** 29 November 2026
-> **Tim:** T. Farid Haqi (**backend existing** + pisah folder + CI/CD + deploy + logger) · Ahmad Hanif (**backend + frontend 2 fitur baru** + PPT)
+> **Tim:** T. Farid Haqi (**backend existing** + pisah folder + CI/CD + deploy + logger) · Ahmad Hanif (**backend + frontend 2 fitur baru** + **full PPT**)
 > **Repo:** https://github.com/FARIDHAQI00/JobTrack
 > **Live:** https://job-track-ivory-omega.vercel.app — **200** (29 Nov 2026; sudah pulih)
 > **Referensi tugas:** `docs/persyaratan uts.md` + screenshot ketentuan UAS POPL B
 >
 > **Aturan pembagian tegas:**
 > - **Farid:** refactor backend existing (F-01…F-11), pisah folder `frontend/` + `backend/`, custom logger (F-12), seed/regression (F-13), CI/CD (F-14), deploy (F-15), materi teknis PPT (F-16).
-> - **Hanif:** backend **dan** frontend 2 fitur baru — CV upload (H-08 backend, H-09 frontend) dan notifikasi (H-10 backend, H-11 frontend) — plus PPT (H-16…H-22).
+> - **Hanif:** backend **dan** frontend 2 fitur baru — CV upload (H-08 backend, H-09 frontend) dan notifikasi (H-10 backend, H-11 frontend) — plus **full PPT** (H-16…H-22).
 > - Frontend existing (H-01…H-07, H-12…H-15) = Hanif. Backend existing = Farid.
 > - Farid hanya review/integrasi untuk backend 2 fitur baru; bukan pemilik task H-08/H-10.
 
@@ -354,7 +354,7 @@ Request masuk
 | Deployment | ✅ Vercel frontend + API, env, CORS | ✅ smoke test + evidence |
 | Logging | ✅ logger + endpoint logs | ✅ halaman `/admin/logs` |
 | Dokumentasi | ✅ API, arsitektur, deployment, logging | ✅ README UI, PPT, demo script |
-| PPT | ✅ isi slide 4–6 (F-16) | ✅ desain + slide 1–3, 7/8, export |
+| PPT | ✅ materi teknis slide 4–6 (F-16) | ✅ **full PPT**: desain, slide 1–3/7–8, export, submit |
 | Demo | ✅ demo employer + DevOps | ✅ demo seeker + fitur baru |
 
 ### 5.1.1 Pembagian final per anggota
@@ -1030,19 +1030,19 @@ Posisi file:
 - **Commit:** `chore: deploy frontend dan api ke vercel`
 - **Evidence:** `07-vercel-frontend.png`, `08-vercel-backend.png`, `09-live-app.png`.
 
-### F-16 — Materi teknis PPT & evidence (slide 4–6)
-- **Owner:** Farid
+### F-16 — Materi teknis untuk PPT (handoff ke Hanif)
+- **Owner:** Farid (materi teknis saja; **deck penuh dibuat Hanif**)
 - **Branch:** `docs_ppt-teknis/05-12-2026`
 - **Depends on:** F-12 (logging), F-14 (CI/CD), F-15 (deployment), H-12 (log viewer UI), H-18–H-20 (layout slide)
-- **Status 29 Nov:** konten teknis slide 4–6 selesai di `docs/presentation/uas-slide-outline.md`; screenshot asli menunggu push/deploy/service role.
+- **Status 29 Nov:** konten teknis slide 4–6 selesai di `docs/presentation/uas-slide-outline.md`; screenshot pipeline sudah, Vercel/log menunggu deploy/service role. **Hanif yang membuat full deck + export + submit.**
 - **Langkah:**
   - [x] Slide 4 CI/CD: alur, cuplikan `ci.yml`, daftar screenshot.
   - [x] Slide 5 Deployment: diagram arsitektur, env, URL placeholder, daftar screenshot.
   - [x] Slide 6 Logging: alur custom logger, schema, 3 kasus debugging.
   - [x] Simpan materi di `docs/presentation/uas-slide-outline.md` dan link dari `docs/uas/README.md`.
   - [~] Screenshot asli: pipeline + PR checks sudah (`04`–`06`); Vercel + `/admin/logs` menunggu deploy/service role.
-  - [ ] Review deck bersama Hanif; pastikan tidak ada placeholder.
-- **Acceptance:** slide 4–6 punya bukti asli dari aplikasi yang berjalan; Hanif bisa langsung memakai.
+  - [ ] Review materi bersama Hanif; Hanif menyusun deck penuh.
+- **Acceptance:** materi slide 4–6 punya bukti asli; Hanif bisa langsung memakai untuk deck penuh.
 - **Commit:** `docs: tambah materi teknis ppt uas`
 - **Evidence:** `04-ci-workflow.png`, `05-ci-run-green.png`, `07-vercel-frontend.png`, `08-vercel-backend.png`, `10-log-viewer.png`, `11-debug-case-1.png`…`13-debug-case-3.png`.
 
@@ -1061,7 +1061,7 @@ Posisi file:
 
 ---
 
-## 13. Phase 7 — PPT & Demo (Hanif lead, Farid isi teknis)
+## 13. Phase 7 — PPT & Demo (**Full PPT = Hanif**; Farid hanya materi teknis)
 
 ### Struktur PPT — wajib sama dengan instruksi
 
@@ -1346,15 +1346,38 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 | PPT poin 4–6 | F-16 | **Content done** | Slide 4–6 siap; screenshot asli menunggu CI/deploy/log. |
 | Disclaimer commit | S-07 | **Partial** | Farid sudah 21+ commit UAS; Hanif belum mulai. |
 
-**Kesimpulan:** semua task Farid yang bisa dikerjakan dari sisi kode/config **sudah selesai**. Sisa pekerjaan bersifat eksternal/manual:
+**Kesimpulan:** semua task Farid yang bisa dikerjakan dari sisi kode/config **sudah selesai**. Branch sudah di-push, PR #9 dibuat, dan CI GitHub Actions hijau (frontend, backend, Supabase). Sisa pekerjaan bersifat eksternal/manual:
 1. **Service role key** Supabase → seed cloud, persist `app_logs`, storage CV, admin logs.
 2. **Seed/demo user** → login demo + data 6 lowongan.
 3. **Vercel Root Directory** frontend/backend + deploy → bukti URL & screenshot.
-4. **Push branch** → GitHub Actions berjalan → screenshot pipeline.
-5. **Docker** → `supabase db reset` + `supabase test db` (pgTAP) lokal.
-6. **Hanif** → backend/frontend CV + notifikasi, lalu H-14 hapus salinan backend dari frontend.
+4. **Vercel preview** masih merah sampai Root Directory diubah ke `frontend`.
+5. **Docker lokal** tidak wajib karena job Supabase di CI sudah pass; opsional untuk lokal.
+6. **Hanif** → backend/frontend CV + notifikasi + **full PPT**, lalu H-14 hapus salinan backend dari frontend.
 
 **Gap yang sudah diperbaiki di dokumen ini:** F-01 status aktual, F-02 checklist + Vercel root, F-06 copy-first + DI repository, F-15 integrasi H-08/H-10 + Vercel root, F-16 materi teknis PPT/evidence, dan dependensi F-07–F-15.
+
+### Farid Sign-off (kode/config)
+
+- [x] F-01 verifikasi Supabase health + live Vercel 200
+- [x] F-02 pisah `frontend/` + `backend/supabase/`
+- [x] F-03 scaffold Express + `/health`
+- [x] F-04 auth middleware + role guard + `/auth/me`
+- [x] F-05 validasi, CORS, request ID, error handler
+- [x] F-06 data layer backend + DI
+- [x] F-07 endpoint jobs/employer jobs/companies
+- [x] F-08 endpoint applications/status
+- [x] F-09 endpoint saved jobs/profiles/company
+- [x] F-10 dashboard aggregation
+- [x] F-11 OpenAPI + Swagger + tests
+- [x] F-12 custom logger + `app_logs` + admin logs
+- [x] F-13 seed + RLS test + 27 test + audit 0
+- [x] F-14 GitHub Actions CI/CD + docs + evidence
+- [x] F-15 config deployment Vercel + docs
+- [x] F-16 materi teknis slide 4–6 + handoff
+- [ ] **Manual:** Supabase service role + cloud seed + auth URL
+- [ ] **Manual:** Vercel Root Directory `frontend` + project backend `backend`
+- [ ] **Manual:** merge PR #9 setelah Vercel preview hijau
+- [ ] **Hanif:** H-08–H-11 fitur baru + H-16–H-22 full PPT
 
 ---
 

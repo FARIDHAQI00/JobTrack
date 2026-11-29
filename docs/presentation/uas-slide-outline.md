@@ -2,7 +2,8 @@
 
 > Struktur mengikuti instruksi UAS: 1 Judul, 2 Ringkasan UTS→UAS, 3 Fitur,
 > 4 CI/CD, 5 Deployment, 6 Logging, 8 Demo Aplikasi.
-> Farid mengisi materi teknis slide 4–6; Hanif mendesain deck.
+> **Full PPT dibuat Hanif.** Farid hanya menyiapkan materi teknis slide 4–6
+> dan screenshot pendukung (handoff di bawah).
 
 ## Slide 1 — Judul Proyek & Anggota
 
