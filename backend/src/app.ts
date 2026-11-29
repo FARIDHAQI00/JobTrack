@@ -11,8 +11,11 @@ import { requestId } from "./middleware/request-id";
 import { registerFeatureRoutes } from "./modules";
 import authRoutes from "./routes/auth.routes";
 import companiesRoutes from "./routes/companies.routes";
+import employerApplicationsRoutes from "./routes/employer-applications.routes";
 import employerJobsRoutes from "./routes/employer-jobs.routes";
 import jobsRoutes from "./routes/jobs.routes";
+import seekerApplicationsRoutes from "./routes/seeker-applications.routes";
+import seekerJobsRoutes from "./routes/seeker-jobs.routes";
 
 const app = express();
 
@@ -52,7 +55,10 @@ app.get("/health", (_req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/jobs", jobsRoutes);
+app.use("/seeker/jobs", seekerJobsRoutes);
+app.use("/seeker/applications", seekerApplicationsRoutes);
 app.use("/employer/jobs", employerJobsRoutes);
+app.use("/employer/applications", employerApplicationsRoutes);
 app.use("/companies", companiesRoutes);
 registerFeatureRoutes(app);
 

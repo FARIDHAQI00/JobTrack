@@ -617,12 +617,13 @@ Posisi file:
 ### F-08 — Endpoint applications
 - **Depends on:** F-06, F-07
 - **Branch:** `feat_backend-applications/01-12-2026`
+- **Status 29 Nov:** selesai — endpoint terpasang, 401 teruji, 21 test lulus, build sukses.
 - **Langkah:**
-  - [ ] `POST /seeker/jobs/:id/apply` (cover letter opsional, cek OPEN, cek duplikat).
-  - [ ] `GET /seeker/applications` + filter status.
-  - [ ] `GET /employer/jobs/:id/applicants`.
-  - [ ] `PATCH /employer/applications/:id/status` dengan validasi transisi (`canTransitionStatus`).
-  - [ ] Error 409 untuk apply duplikat; 403 untuk bukan pemilik job.
+  - [x] `POST /seeker/jobs/:id/apply` (cover letter opsional, cek OPEN, cek duplikat).
+  - [x] `GET /seeker/applications` + filter status.
+  - [x] `GET /employer/jobs/:id/applicants`.
+  - [x] `PATCH /employer/applications/:id/status` dengan validasi transisi (`canTransitionStatus`).
+  - [x] Error 409 untuk apply duplikat; 403 untuk bukan pemilik job.
 - **Acceptance:** alur apply → applicant → status transition jalan; unit test transisi.
 - **Commit:** `feat: tambah endpoint applications dan status kandidat`
 

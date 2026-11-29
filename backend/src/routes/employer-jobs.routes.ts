@@ -35,6 +35,21 @@ router.get(
   })
 );
 
+router.get(
+  "/:id/applicants",
+  asyncHandler(async (req, res) => {
+    const result =
+      await req.services!.applicationService.listApplicantsForJob(
+        req.user!.id,
+        getParam(req, "id")
+      );
+    if (!result.ok) {
+      throw AppError.notFound(result.error);
+    }
+    res.status(200).json({ data: result.applicants });
+  })
+);
+
 router.post(
   "/",
   validate(jobInputSchema),
