@@ -13,9 +13,12 @@ import authRoutes from "./routes/auth.routes";
 import companiesRoutes from "./routes/companies.routes";
 import employerApplicationsRoutes from "./routes/employer-applications.routes";
 import employerJobsRoutes from "./routes/employer-jobs.routes";
+import employerProfileRoutes from "./routes/employer-profile.routes";
 import jobsRoutes from "./routes/jobs.routes";
 import seekerApplicationsRoutes from "./routes/seeker-applications.routes";
 import seekerJobsRoutes from "./routes/seeker-jobs.routes";
+import seekerProfileRoutes from "./routes/seeker-profile.routes";
+import seekerSavedJobsRoutes from "./routes/seeker-saved-jobs.routes";
 
 const app = express();
 
@@ -57,8 +60,11 @@ app.use("/auth", authRoutes);
 app.use("/jobs", jobsRoutes);
 app.use("/seeker/jobs", seekerJobsRoutes);
 app.use("/seeker/applications", seekerApplicationsRoutes);
+app.use("/seeker/saved-jobs", seekerSavedJobsRoutes);
+app.use("/seeker/profile", seekerProfileRoutes);
 app.use("/employer/jobs", employerJobsRoutes);
 app.use("/employer/applications", employerApplicationsRoutes);
+app.use("/employer/profile", employerProfileRoutes);
 app.use("/companies", companiesRoutes);
 registerFeatureRoutes(app);
 

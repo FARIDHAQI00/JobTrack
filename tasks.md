@@ -630,11 +630,12 @@ Posisi file:
 ### F-09 — Endpoint saved jobs, profil, company
 - **Depends on:** F-06
 - **Branch:** `feat_backend-profiles/02-12-2026`
+- **Status 29 Nov:** selesai — endpoint terpasang, 401 teruji, 21 test lulus, build sukses.
 - **Langkah:**
-  - [ ] `GET/POST/DELETE /seeker/saved-jobs`.
-  - [ ] `GET/PUT /seeker/profile`.
-  - [ ] `GET/PUT /employer/profile` (company).
-  - [ ] Validasi website (normalize), nama, panjang teks.
+  - [x] `GET/POST/DELETE /seeker/saved-jobs` (+ `GET /seeker/saved-jobs/:jobId`).
+  - [x] `GET/PUT /seeker/profile`.
+  - [x] `GET/PUT /employer/profile` (company).
+  - [x] Validasi website (normalize), nama, panjang teks.
 - **Acceptance:** CRUD profil + saved jalan; RLS mencegah akses lintas user.
 - **Commit:** `feat: tambah endpoint profil dan saved jobs`
 
