@@ -1011,19 +1011,20 @@ Posisi file:
 ### F-15 — Deploy frontend + backend ke Vercel
 - **Depends on:** F-12, F-14, H-08, H-10, H-12
 - **Branch:** `chore_deploy-vercel/05-12-2026`
+- **Status 29 Nov:** config + dokumentasi siap (`backend/vercel.json`, env example, `docs/uas/deployment.md`, README). Deploy aktual menunggu Vercel login/root directory + service role key.
 - **Langkah:**
   - [ ] Supabase: pastikan migrasi + seed + storage bucket + auth URL sudah benar.
   - [ ] **Vercel Root Directory project frontend = `frontend`** (manual dashboard; wajib).
   - [ ] **Vercel Root Directory project backend = `backend`** (project terpisah).
-  - [ ] Vercel project **frontend**: env `NEXT_PUBLIC_API_URL` (URL backend production), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
-  - [ ] Vercel project **backend**: env `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN` (URL frontend production + localhost), `ADMIN_EMAILS`, `LOG_LEVEL`.
-  - [ ] Backend `vercel.json`: region `sin1`, rewrite ke `/api`.
-  - [ ] Uji `vercel dev` di `backend/` (rewrite + Express + `/health`) sebelum deploy production.
-  - [ ] CORS: `CORS_ORIGIN` = URL frontend production + localhost; test preflight.
+  - [x] Vercel env frontend didokumentasikan: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
+  - [x] Vercel env backend didokumentasikan: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN`, `ADMIN_EMAILS`, `LOG_LEVEL`.
+  - [x] Backend `vercel.json`: region `sin1`, rewrite ke `/api`, `includeFiles: openapi.yaml`.
+  - [ ] Uji `vercel dev` di `backend/` (rewrite + Express + `/health`) sebelum deploy production — Vercel CLI belum terpasang.
+  - [x] CORS code siap (`CORS_ORIGIN` exact origin + localhost).
   - [ ] Deploy production dari `main`; cek `/health`, `/docs`, `/openapi.json`.
   - [ ] Review modul backend fitur baru H-08/H-10: route terdaftar di `backend/src/modules/index.ts`, schema/CORS/API contract sesuai.
   - [ ] Smoke test **CV upload + notifikasi** end-to-end di production.
-  - [ ] Update README dengan live URL frontend + API.
+  - [x] Update README dengan live URL frontend + API (API placeholder).
   - [ ] Rollback drill: promote deployment sebelumnya di Vercel; catat hasil.
 - **Acceptance:** frontend live 200; API health 200; login + data + 2 fitur baru jalan; CORS tidak error.
 - **Commit:** `chore: deploy frontend dan api ke vercel`

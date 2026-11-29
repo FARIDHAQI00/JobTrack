@@ -6,7 +6,8 @@ Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**:
 
 | Informasi | Nilai |
 |---|---|
-| Live URL | https://job-track-ivory-omega.vercel.app (`docs-blueprint/vercel.md`) |
+| Live frontend | https://job-track-ivory-omega.vercel.app |
+| Live API | `https://<backend-vercel>.vercel.app` — isi setelah deploy backend |
 | Docker Hub | [faridhaqi/jobtrack:v1-UTS](https://hub.docker.com/r/faridhaqi/jobtrack) — `docker pull faridhaqi/jobtrack:v1-UTS` (`docs-blueprint/docker.md`) |
 | Demo mode | Tanpa konfigurasi Supabase, aplikasi berjalan dengan data & akun demo |
 
@@ -25,13 +26,16 @@ Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**:
 | Layer | Teknologi |
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript |
+| Backend API | Express 5 + TypeScript (REST, Zod, Supabase) |
 | UI | Tailwind CSS v4 + shadcn/ui + Lucide |
-| Data | Repository pattern + mock (demo) / Supabase (PostgreSQL + RLS) |
-| Auth | Supabase Auth + fallback demo mode |
-| Hosting | Vercel (production + preview) |
+| Data | Supabase PostgreSQL + RLS (backend service/repository) |
+| Auth | Supabase Auth + Bearer token ke REST API |
+| Hosting | Vercel (frontend + API, production + preview) |
+| CI/CD | GitHub Actions (lint, typecheck, test, build) |
+| Logging | Custom logger JSON + Supabase `app_logs` + `/admin/logs` |
 | Container | Docker (multi-stage, standalone output) |
-| Testing | Vitest + Testing Library |
-| Manajemen | Jira (Scrum, sprint 2 minggu) |
+| Testing | Vitest + Testing Library + Supertest |
+| Manajemen | Jira/GitHub Issues (Scrum, sprint 2 minggu) |
 
 ## Struktur Repository
 
