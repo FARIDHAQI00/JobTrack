@@ -1,15 +1,15 @@
 # dependencies
-/node_modules
-/.pnp
+node_modules
+.pnp
 .pnp.*
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 next-env.d.ts
 
 # production
-/build
+build
 
 # misc
 .DS_Store
@@ -32,7 +32,8 @@ yarn-error.log*
 *.tsbuildinfo
 
 # testing
-/coverage
+coverage
 
 # supabase local
-supabase/.temp
+**/supabase/.temp
+**/supabase/.branches

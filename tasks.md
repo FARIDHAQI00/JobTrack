@@ -1256,4 +1256,14 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 
 ---
 
+## 22. Progress Eksekusi
+
+### 29 November 2026 — Farid
+
+- **F-01 (verifikasi awal):** Supabase `auth/v1/health` = 200, REST `/rest/v1/jobs` = 200, live Vercel = 200. Aksi dashboard (Auth URL, email confirmation, seed lengkap) belum diverifikasi.
+- **F-02 (struktur):** `frontend/` + `backend/supabase/` selesai dipisah. `frontend` lint, typecheck, 36 test, dan build lulus.
+- **Sisa F-02:** pindahkan kode backend dari `frontend/src` ke `backend/src` (dilakukan bertahap di F-06), update Vercel Root Directory ke `frontend` (manual dashboard), sinkronisasi dokumen path.
+
+---
+
 *Dokumen ini adalah source of truth task UAS. Update status checkbox dan tanggal setiap kali task selesai.*

@@ -31,9 +31,21 @@ Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**:
 | Testing | Vitest + Testing Library |
 | Manajemen | Jira (Scrum, sprint 2 minggu) |
 
+## Struktur Repository
+
+```text
+frontend/   # Next.js 16 App Router (UI + server components)
+backend/    # Supabase (migrations, seed, RLS tests) + Express API (menyusul)
+docs/       # backlog, sprint, evidence, presentasi
+docs-blueprint/  # dokumen blueprint produk & arsitektur
+```
+
+> **Vercel:** ubah **Root Directory** project ke `frontend` (Project Settings → General → Root Directory), lalu redeploy. Tanpa ini, build Vercel akan mencari `package.json` di root dan gagal.
+
 ## Menjalankan Lokal
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -45,7 +57,7 @@ Buka http://localhost:3000. Tanpa environment Supabase, aplikasi otomatis masuk 
 | Job Seeker | `seeker@demo.jobtrack` | `demo1234` |
 | Employer | `employer@demo.jobtrack` | `demo1234` |
 
-Script:
+Script (dijalankan dari `frontend/`):
 
 ```bash
 npm run lint        # ESLint
@@ -60,7 +72,10 @@ npm run start       # jalankan hasil build
 Aplikasi berjalan dual-mode: mock repository (demo) atau Supabase, dipilih otomatis dari environment.
 
 ```bash
+cd frontend
 cp .env.example .env.local   # isi dari Supabase dashboard (Settings > API)
+
+cd ../backend
 supabase start               # butuh Docker
 supabase db reset            # jalankan migration + seed
 ```
@@ -70,6 +85,7 @@ Detail: `docs-blueprint/supabase.md` (auth, RLS, migration, storage).
 ## Docker
 
 ```bash
+cd frontend
 docker build -t faridhaqi/jobtrack:v1-UTS .
 docker run --rm -p 3000:3000 \
   -e NEXT_PUBLIC_SUPABASE_URL=... \
@@ -84,18 +100,22 @@ Tag wajib berakhiran `-UTS`; tanpa env Supabase image berjalan pada demo mode. D
 ## Struktur Singkat
 
 ```text
-src/
-├── app/                # route: (public), seeker, employer, login/register
-├── components/         # ui (shadcn), layout, shared
-├── features/           # auth, jobs, applications, applicants, seeker, employer
-├── domain/             # entity, status, aturan transisi
-├── repositories/       # kontrak + mock + supabase
-├── services/           # JobService, ApplicationService
-└── lib/                # auth, supabase, filters, format
-supabase/               # config, migrations, seed, tests
+frontend/
+├── src/
+│   ├── app/            # route: (public), seeker, employer, login/register
+│   ├── components/     # ui (shadcn), layout, shared
+│   ├── features/       # auth, jobs, applications, applicants, seeker, employer
+│   ├── domain/         # entity, status, aturan transisi (UI)
+│   ├── repositories/   # sementara di frontend; dipindah ke backend bertahap
+│   ├── services/       # sementara di frontend; dipindah ke backend bertahap
+│   └── lib/            # auth, supabase client, filters, format
+backend/
+└── supabase/           # config, migrations, seed, tests
 docs/                   # backlog, sprint, presentasi, evidence
 docs-blueprint/         # dokumen blueprint & panduan (prd, arsitektur, deployment)
 ```
+
+> Catatan: pemisahan kode backend (Express API) dilakukan bertahap pada task F-03/F-06. Setelah itu `frontend/` hanya berisi UI + auth client.
 
 ## Dokumentasi
 
