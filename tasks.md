@@ -1,14 +1,14 @@
 # JobTrack — Tasks UAS Praktikum POPL B
 
-> **Status:** rencana eksekusi (belum dikerjakan)
+> **Status:** sedang dikerjakan — F-01…F-05 selesai (29 Nov 2026)
 > **Tanggal disusun:** 29 November 2026
 > **Tim:** T. Farid Haqi (**backend existing** + pisah folder + CI/CD + deploy + logger) · Ahmad Hanif (**backend + frontend 2 fitur baru** + PPT)
 > **Repo:** https://github.com/FARIDHAQI00/JobTrack
-> **Live UTS:** https://job-track-ivory-omega.vercel.app — **saat ini 500** (Supabase project tidak resolve)
+> **Live:** https://job-track-ivory-omega.vercel.app — **200** (29 Nov 2026; sudah pulih)
 > **Referensi tugas:** `docs/persyaratan uts.md` + screenshot ketentuan UAS POPL B
 >
 > **Aturan pembagian tegas:**
-> - **Farid:** refactor backend existing (F-01…F-11), pisah folder `frontend/` + `backend/`, custom logger (F-12), seed/regression (F-13), CI/CD (F-14), deploy (F-15).
+> - **Farid:** refactor backend existing (F-01…F-11), pisah folder `frontend/` + `backend/`, custom logger (F-12), seed/regression (F-13), CI/CD (F-14), deploy (F-15), materi teknis PPT (F-16).
 > - **Hanif:** backend **dan** frontend 2 fitur baru — CV upload (H-08 backend, H-09 frontend) dan notifikasi (H-10 backend, H-11 frontend) — plus PPT (H-16…H-22).
 > - Frontend existing (H-01…H-07, H-12…H-15) = Hanif. Backend existing = Farid.
 > - Farid hanya review/integrasi untuk backend 2 fitur baru; bukan pemilik task H-08/H-10.
@@ -32,7 +32,7 @@
 
 | # | Requirement di instruksi UAS | Implementasi yang akan dibuat | Bukti untuk PPT | Owner | Task |
 |---|---|---|---|---|---|
-| R1 | Melanjutkan pengembangan project UTS: menyelesaikan fitur belum selesai, **termasuk backend**, meneruskan backlog | Backend Express REST API, Supabase aktif, migrasi + seed + RLS, frontend/backend dipisah, 2 fitur lanjutan | Screenshot app, API docs, backlog UAS, commit history | Farid + Hanif | F-01…F-15, H-01…H-22 |
+| R1 | Melanjutkan pengembangan project UTS: menyelesaikan fitur belum selesai, **termasuk backend**, meneruskan backlog | Backend Express REST API, Supabase aktif, migrasi + seed + RLS, frontend/backend dipisah, 2 fitur lanjutan | Screenshot app, API docs, backlog UAS, commit history | Farid + Hanif | F-01…F-16, H-01…H-22 |
 | R2 | CI/CD GitHub Actions, minimal **build + lint** | `.github/workflows/ci.yml`: frontend + backend (lint, typecheck, test, build) + Supabase RLS test; branch protection | YAML snippet, screenshot pipeline hijau, PR checks | Farid | F-14 |
 | R3 | Deployment di platform bebas (Vercel/Netlify/Railway/Cloudflare/AWS/GCP) | Vercel: 1 project frontend + 1 project API; Supabase sebagai database/auth/storage | Live URL, screenshot 2 project Vercel, deploy log | Farid | F-15 |
 | R4 | Logging pakai Grafana/Loki, Redis, **atau custom logger** | Custom logger terstruktur JSON → stdout Vercel + tabel `app_logs` + halaman `/admin/logs` | Screenshot log viewer, tabel Supabase, 1–3 kasus debugging | Farid + Hanif | F-12, H-12, S-03 |
@@ -40,9 +40,9 @@
 | P1 | PPT poin 1: Judul Proyek & Anggota Kelompok | Slide 1 | Nama app, anggota, repo, live URL | Hanif | H-16 |
 | P2 | PPT poin 2: Ringkasan Project UTS → UAS | Slide 2 | Tabel UTS vs UAS, backlog, commit | Hanif | H-16 |
 | P3 | PPT poin 3: Fitur yang Dikembangkan (UTS selesai + lanjutan minimal 1–2 + screenshot) | Slide 3 | Screenshot fitur UTS + CV upload + notifikasi | Hanif | H-17 |
-| P4 | PPT poin 4: CI/CD (workflow, cuplikan YAML, bukti pipeline) | Slide 4 | YAML, screenshot run hijau | Hanif + Farid | H-18 |
-| P5 | PPT poin 5: Deployment (platform, link online, bukti deploy) | Slide 5 | URL live, screenshot Vercel | Hanif + Farid | H-19 |
-| P6 | PPT poin 6: Logging (tools, screenshot log, 1–3 kasus debugging) | Slide 6 | Log viewer, tabel log, 3 kasus | Hanif + Farid | H-20 |
+| P4 | PPT poin 4: CI/CD (workflow, cuplikan YAML, bukti pipeline) | Slide 4 | YAML, screenshot run hijau | Hanif + Farid | H-18 + F-16 |
+| P5 | PPT poin 5: Deployment (platform, link online, bukti deploy) | Slide 5 | URL live, screenshot Vercel | Hanif + Farid | H-19 + F-16 |
+| P6 | PPT poin 6: Logging (tools, screenshot log, 1–3 kasus debugging) | Slide 6 | Log viewer, tabel log, 3 kasus | Hanif + Farid | H-20 + F-16 |
 | P7 | PPT poin 8 (di instruksi): Demo Aplikasi | Slide 7/8 | Demo script + live demo | Hanif + Farid | H-21 |
 | SUB | Pengumpulan: PDF PPT atau link Canva publik | Export PDF + link Canva view-only | File PDF / link Canva | Hanif | H-22 |
 | DIS | Setiap anggota wajib bekerja, dibuktikan commit GitHub | Branch + commit terpisah, PR review silang, evidence commit | Screenshot commit/branch masing-masing | Farid + Hanif | S-07 |
@@ -354,7 +354,7 @@ Request masuk
 | Deployment | ✅ Vercel frontend + API, env, CORS | ✅ smoke test + evidence |
 | Logging | ✅ logger + endpoint logs | ✅ halaman `/admin/logs` |
 | Dokumentasi | ✅ API, arsitektur, deployment, logging | ✅ README UI, PPT, demo script |
-| PPT | ✅ isi slide 4–6 | ✅ desain + slide 1–3, 7/8, export |
+| PPT | ✅ isi slide 4–6 (F-16) | ✅ desain + slide 1–3, 7/8, export |
 | Demo | ✅ demo employer + DevOps | ✅ demo seeker + fitur baru |
 
 ### 5.1.1 Pembagian final per anggota
@@ -380,6 +380,7 @@ Task berikut berada di `backend/` (backend existing), `.github/`, Vercel backend
 | F-13 | Seed final + regression backend existing |
 | F-14 | GitHub Actions CI/CD |
 | F-15 | Deploy frontend + backend ke Vercel |
+| F-16 | Materi teknis PPT slide 4–6 + evidence |
 | S-03 | Analisis 3 kasus debugging (bagian backend/log) |
 
 > **Backend 2 fitur baru (H-08/H-10) bukan task Farid.** Farid hanya review kontrak API dan integrasi. Hanif yang mengerjakan backend CV + notifikasi.
@@ -467,38 +468,41 @@ Posisi file:
 
 ### F-01 — Perbaiki Supabase & production 500
 - **Owner:** Farid
-- **Branch:** `fix_production-supabase/29-11-2026`
+- **Branch:** `fix_production-supabase/29-11-2026` (hanya jika ada perubahan kode/config)
 - **Depends on:** akses Supabase Dashboard
+- **Status 29 Nov:** health 200, REST jobs 200, live Vercel 200. Dashboard config + seed + login demo belum selesai.
 - **Langkah:**
-  - [ ] Buka Supabase Dashboard, cek project `qplsfdrnftpbbvfrooma` (aktif/paused/deleted).
-  - [ ] Copy **Project URL**, **anon key**, **service_role key**.
-  - [ ] Kalau project hilang: buat project baru region **Singapore (ap-southeast-1)**.
-  - [ ] Update `.env.local` (frontend) dan env Vercel.
-  - [ ] Jalankan migrasi + seed ke project cloud.
+  - [~] Buka Supabase Dashboard, cek project `qplsfdrnftpbbvfrooma` (aktif/paused/deleted).
+  - [~] Copy **Project URL**, **anon key**, **service_role key** — URL + anon sudah ada; service role belum.
+  - [x] Kalau project hilang: buat project baru region **Singapore (ap-southeast-1)** — tidak perlu, project sudah aktif.
+  - [x] Update `.env.local` frontend dan env Vercel — live sudah 200.
+  - [ ] Jalankan migrasi + seed ke project cloud (data sekarang hanya 1 job; akun demo belum ada).
   - [ ] Set Auth URL Configuration: Site URL = URL frontend, Redirect URLs = `http://localhost:3000/**`, `https://<frontend>/**`.
   - [ ] Matikan email confirmation untuk demo.
-  - [ ] Verifikasi `GET https://<ref>.supabase.co/auth/v1/health` = 200.
-  - [ ] Verifikasi `GET https://<frontend>.vercel.app` = 200 (tidak 500).
+  - [x] Verifikasi `GET https://<ref>.supabase.co/auth/v1/health` = 200.
+  - [x] Verifikasi `GET https://<frontend>.vercel.app` = 200 (tidak 500).
   - [ ] Catat root cause + fix di `docs/uas/debugging-cases.md` (kasus debugging #1).
 - **Acceptance:** health 200, live 200, data seed tampil, login demo berhasil.
-- **Commit:** `fix: aktifkan kembali koneksi supabase production`
+- **Commit:** tidak ada commit kode untuk verifikasi; commit fix hanya jika ada perubahan.
 - **Evidence:** screenshot Vercel logs sebelum/sesudah, screenshot Supabase project active.
 
 ### F-02 — Restructure ke monorepo `frontend/` + `backend/`
 - **Owner:** Farid (dibantu review Hanif)
 - **Branch:** `chore_setup-uas/29-11-2026`
+- **Status 29 Nov:** frontend + `backend/supabase/` sudah dipisah; build & test frontend lulus. Kode backend masih di frontend sampai F-06; Vercel Root Directory belum diubah.
 - **Langkah:**
-  - [ ] Buat folder `frontend/`, `backend/`, `docs/uas/`.
-  - [ ] Pindahkan file Next.js ke `frontend/` (`src`, `public`, config, package.json, lockfile, Dockerfile, env example).
-  - [ ] Pindahkan `supabase/` ke `backend/supabase/`.
-  - [ ] Pindahkan kode backend (repositories, services, domain backend, lib/supabase server, auth service, actions) ke `backend/src/` — detail di F-06.
-  - [ ] Hapus kode backend dari `frontend/` setelah migrasi selesai.
-  - [ ] Update `README.md`, `docs/README.md`, path dokumentasi.
-  - [ ] Update `Dockerfile` (build context `frontend/`) atau hapus kalau tidak dipakai UAS.
-  - [ ] Pastikan `cd frontend && npm install && npm run build` sukses.
-  - [ ] Pastikan `cd backend && npm install && npm run build` sukses (setelah F-03).
+  - [x] Buat folder `frontend/`, `backend/`, `docs/uas/`.
+  - [x] Pindahkan file Next.js ke `frontend/` (`src`, `public`, config, package.json, lockfile, Dockerfile, env example).
+  - [x] Pindahkan `supabase/` ke `backend/supabase/`.
+  - [ ] Salin kode backend (repositories, services, domain backend, lib/supabase server, auth service, actions) ke `backend/src/` — detail di F-06. **Jangan hapus dari frontend dulu.**
+  - [ ] Hapus kode backend dari `frontend/` setelah migrasi frontend ke API selesai — **dikerjakan Hanif di H-14**, bukan Farid.
+  - [~] Update `README.md`, `docs/README.md`, path dokumentasi — README sudah; docs menyusul.
+  - [x] Update `Dockerfile` (build context `frontend/`).
+  - [x] Pastikan `cd frontend && npm install && npm run build` sukses.
+  - [x] Pastikan `cd backend && npm install && npm run build` sukses (F-03).
+  - [ ] Set **Vercel Root Directory** project frontend ke `frontend` (manual dashboard) — wajib sebelum merge/deploy.
 - **Acceptance:** tidak ada import rusak; build kedua folder sukses; Vercel root directory sudah diubah.
-- **Commit:** `chore: pisahkan frontend dan backend ke folder monorepo`
+- **Commit:** `chore: pisahkan frontend dan backend ke folder monorepo` (`ecf7b40`)
 - **Evidence:** screenshot struktur folder + build sukses.
 
 ### S-01 — Bekukan kontrak API & backlog UAS
@@ -530,62 +534,69 @@ Posisi file:
 
 ## 7. Phase 1 — Backend API (existing = Farid, fitur baru = Hanif)
 
-> **Pembagian:** F-03…F-11 = backend existing (Farid). H-08/H-10 = backend 2 fitur baru (Hanif). F-12…F-15 = logger, seed, CI/CD, deploy (Farid).
+> **Pembagian:** F-03…F-11 = backend existing (Farid). H-08/H-10 = backend 2 fitur baru (Hanif). F-12…F-15 = logger, seed, CI/CD, deploy (Farid). F-16 = materi teknis PPT/evidence (Farid).
 
 **7A — Backend existing (Farid)**
 
 ### F-03 — Scaffold Express + TypeScript
 - **Branch:** `feat_backend-api/30-11-2026`
 - **Depends on:** F-02
+- **Status 29 Nov:** selesai — health 200, lint/typecheck/test/build lulus.
 - **Langkah:**
-  - [ ] `backend/package.json`: `express`, `cors`, `helmet`, `express-rate-limit`, `zod`, `@supabase/supabase-js`, `dotenv`; dev: `typescript`, `tsx`, `vitest`, `supertest`, `@types/*`, `eslint`.
-  - [ ] `backend/tsconfig.json` strict, target ES2022, module NodeNext/CommonJS sesuai Vercel.
-  - [ ] `backend/src/app.ts` (export app) + `backend/src/index.ts` (listen port 4000).
-  - [ ] Sediakan extension point `backend/src/modules/index.ts` (`registerFeatureRoutes(app)`) agar Hanif bisa menambah route tanpa mengubah `app.ts`. File `modules/index.ts` dimiliki Hanif setelah scaffold.
-  - [ ] `backend/src/config/env.ts`: validasi env pakai Zod (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN`, `ADMIN_EMAILS`, `LOG_LEVEL`, `PORT`).
-  - [ ] `backend/api/index.ts`: `export default app` untuk Vercel.
-  - [ ] `backend/vercel.json`: region `sin1`, rewrite ke `/api`.
-  - [ ] Script: `dev`, `build`, `start`, `lint`, `typecheck`, `test`.
-  - [ ] `GET /health` → `{ status: "ok", timestamp, version }`.
+  - [x] `backend/package.json`: `express`, `cors`, `helmet`, `express-rate-limit`, `zod`, `@supabase/supabase-js`, `dotenv`; dev: `typescript`, `tsx`, `vitest`, `supertest`, `@types/*`, `eslint`.
+  - [x] `backend/tsconfig.json` strict, target ES2022, module CommonJS sesuai Vercel.
+  - [x] `backend/src/app.ts` (export app) + `backend/src/index.ts` (listen port 4000).
+  - [x] Sediakan extension point `backend/src/modules/index.ts` (`registerFeatureRoutes(app)`) agar Hanif bisa menambah route tanpa mengubah `app.ts`. File `modules/index.ts` dimiliki Hanif setelah scaffold.
+  - [x] `backend/src/config/env.ts`: validasi env pakai Zod (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN`, `ADMIN_EMAILS`, `LOG_LEVEL`, `PORT`).
+  - [x] `backend/api/index.ts`: `export default app` untuk Vercel.
+  - [x] `backend/vercel.json`: region `sin1`, rewrite ke `/api`.
+  - [x] Script: `dev`, `build`, `start`, `lint`, `typecheck`, `test`.
+  - [x] `GET /health` → `{ status: "ok", timestamp, version }`.
 - **Acceptance:** `npm run dev` jalan; `curl localhost:4000/health` 200; `npm run build` sukses.
-- **Commit:** `feat: scaffold express api dan health check`
+- **Commit:** `feat: scaffold express api dan health check` (`08e7924`)
 
 ### F-04 — Supabase client + auth middleware + role guard
 - **Branch:** `feat_backend-auth/30-11-2026`
+- **Status 29 Nov:** selesai — 401 tanpa token, 401 token invalid, 403 role salah; lint/typecheck/test/build lulus.
 - **Langkah:**
-  - [ ] `backend/src/lib/supabase.ts`: `createUserClient(accessToken)` (anon key + Authorization) dan `createAdminClient()` (service role, server-only).
-  - [ ] `backend/src/middleware/auth.ts`: `requireAuth` verifikasi `supabase.auth.getUser(token)`, ambil profile + role, attach `req.user`.
-  - [ ] `requireRole("EMPLOYER" | "JOB_SEEKER")`.
-  - [ ] `GET /auth/me` → user + role + `isAdmin` (cek `ADMIN_EMAILS`).
-  - [ ] Test: tanpa token 401; token invalid 401; role salah 403.
+  - [x] `backend/src/lib/supabase.ts`: `createUserClient(accessToken)` (anon key + Authorization) dan `createAdminClient()` (service role, server-only).
+  - [x] `backend/src/middleware/auth.ts`: `requireAuth` verifikasi `supabase.auth.getUser(token)`, ambil profile + role, attach `req.user`.
+  - [x] `requireRole("EMPLOYER" | "JOB_SEEKER")`.
+  - [x] `GET /auth/me` → user + role + `isAdmin` (cek `ADMIN_EMAILS`).
+  - [x] Test: tanpa token 401; token invalid 401; role salah 403.
 - **Acceptance:** endpoint terproteksi mengembalikan 401/403 yang benar; user token membuat RLS aktif.
-- **Commit:** `feat: tambah auth middleware dan role guard`
+- **Commit:** `feat: tambah auth middleware dan role guard` (`1f7da58`)
 
 ### F-05 — Error handling, validasi, CORS, request ID, rate limit
 - **Branch:** `feat_backend-hardening/30-11-2026`
+- **Status 29 Nov:** selesai — 5 test lulus, 404 JSON, header `X-Request-Id` terisi.
 - **Langkah:**
-  - [ ] `AppError` + error code standar.
-  - [ ] `error-handler` middleware: log error, response aman, tidak bocorkan stack di production.
-  - [ ] `validate(schema)` middleware pakai Zod (body, query, params).
-  - [ ] `request-id` middleware (`crypto.randomUUID`) + header `X-Request-Id`.
-  - [ ] CORS: hanya `CORS_ORIGIN` + `http://localhost:3000`; methods/headers yang diizinkan.
-  - [ ] Helmet + rate limit untuk endpoint sensitif (apply, upload, logs).
-  - [ ] `async-handler` wrapper.
+  - [x] `AppError` + error code standar.
+  - [x] `error-handler` middleware: log error, response aman, tidak bocorkan stack di production.
+  - [x] `validate(schema)` middleware pakai Zod (body, query, params).
+  - [x] `request-id` middleware (`crypto.randomUUID`) + header `X-Request-Id`.
+  - [x] CORS: hanya `CORS_ORIGIN` + `http://localhost:3000`; methods/headers yang diizinkan.
+  - [x] Helmet + rate limit untuk endpoint sensitif (apply, upload, logs).
+  - [x] `async-handler` wrapper.
 - **Acceptance:** request invalid → 400 dengan `details`; origin asing ditolak; rate limit 429.
-- **Commit:** `feat: tambah validasi cors dan error handling`
+- **Commit:** `feat: tambah validasi cors dan error handling` (`94b362d`)
 
-### F-06 — Pindahkan domain, repository, service ke backend
+### F-06 — Salin domain, repository, service ke backend
 - **Branch:** `feat_backend-data-layer/01-12-2026`
+- **Depends on:** F-04 (Supabase client), F-05 (error handler)
+- **Strategi:** **salin dulu, jangan pindahkan** — frontend masih memakai file aslinya sampai Hanif menyelesaikan H-01…H-07. Penghapusan salinan frontend dilakukan Hanif di H-14.
 - **Langkah:**
-  - [ ] Pindahkan `src/domain/*` yang dipakai backend → `backend/src/domain/`.
-  - [ ] Pindahkan `src/repositories/*` (Supabase + mock) → `backend/src/repositories/`.
-  - [ ] Pindahkan `src/services/*` → `backend/src/services/`.
-  - [ ] Ganti `createClient()` lama dengan `createUserClient(req.accessToken)`; pastikan RLS tetap aktif.
+  - [ ] Salin `frontend/src/domain/*` yang dipakai backend → `backend/src/domain/`.
+  - [ ] Salin `frontend/src/repositories/*` (Supabase + mock) → `backend/src/repositories/`.
+  - [ ] Salin `frontend/src/services/*` → `backend/src/services/`.
+  - [ ] Refactor repository Supabase: constructor menerima `SupabaseClient`; ganti `await createClient()` dengan `this.supabase`.
+  - [ ] Buat factory `createServices(accessToken)` di `backend/src/repositories/index.ts`: `createUserClient(accessToken)` → repository → service. Jangan taruh `req` di dalam repository.
+  - [ ] Ganti import `@/...` menjadi relative import; tidak boleh ada import `next/*` di backend.
+  - [ ] Copy unit test service ke `backend/tests/` dan sesuaikan import/factory.
   - [ ] Pertahankan mock repository hanya untuk unit test.
-  - [ ] Hapus ketergantungan `next/cache`/`revalidatePath` dari service (revalidasi jadi tanggung jawab frontend).
-  - [ ] Jalankan ulang unit test service (pindahkan test).
-- **Acceptance:** service test lulus; tidak ada import `next/*` di backend.
-- **Commit:** `refactor: pindahkan domain repository dan service ke backend`
+  - [ ] Pastikan frontend masih build & 36 test lulus setelah penyalinan (file frontend tidak diubah).
+- **Acceptance:** service test backend lulus; frontend tetap build; tidak ada import `next/*` atau `@/` di `backend/src`.
+- **Commit:** `refactor: salin domain repository dan service ke backend`
 
 ### F-07 — Endpoint jobs
 - **Branch:** `feat_backend-jobs/01-12-2026`
@@ -980,16 +991,34 @@ Posisi file:
 - **Branch:** `chore_deploy-vercel/05-12-2026`
 - **Langkah:**
   - [ ] Supabase: pastikan migrasi + seed + storage bucket + auth URL sudah benar.
-  - [ ] Vercel project **frontend**: root `frontend`, env `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
-  - [ ] Vercel project **backend**: root `backend`, env `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN`, `ADMIN_EMAILS`, `LOG_LEVEL`.
+  - [ ] **Vercel Root Directory project frontend = `frontend`** (manual dashboard; wajib).
+  - [ ] **Vercel Root Directory project backend = `backend`** (project terpisah).
+  - [ ] Vercel project **frontend**: env `NEXT_PUBLIC_API_URL` (URL backend production), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
+  - [ ] Vercel project **backend**: env `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGIN` (URL frontend production + localhost), `ADMIN_EMAILS`, `LOG_LEVEL`.
   - [ ] Backend `vercel.json`: region `sin1`, rewrite ke `/api`.
-  - [ ] CORS: `CORS_ORIGIN` = URL frontend production + localhost.
+  - [ ] CORS: `CORS_ORIGIN` = URL frontend production + localhost; test preflight.
   - [ ] Deploy production dari `main`; cek `/health`, `/docs`, `/openapi.json`.
+  - [ ] Review modul backend fitur baru H-08/H-10: route terdaftar di `backend/src/modules/index.ts`, schema/CORS/API contract sesuai.
+  - [ ] Smoke test **CV upload + notifikasi** end-to-end di production.
   - [ ] Update README dengan live URL frontend + API.
   - [ ] Rollback drill: promote deployment sebelumnya di Vercel; catat hasil.
-- **Acceptance:** frontend live 200; API health 200; login + data jalan; CORS tidak error.
+- **Acceptance:** frontend live 200; API health 200; login + data + 2 fitur baru jalan; CORS tidak error.
 - **Commit:** `chore: deploy frontend dan api ke vercel`
 - **Evidence:** `07-vercel-frontend.png`, `08-vercel-backend.png`, `09-live-app.png`.
+
+### F-16 — Materi teknis PPT & evidence (slide 4–6)
+- **Owner:** Farid
+- **Branch:** `docs_ppt-teknis/05-12-2026`
+- **Depends on:** F-12 (logging), F-14 (CI/CD), F-15 (deployment)
+- **Langkah:**
+  - [ ] Slide 4 CI/CD: cuplikan `ci.yml`, screenshot pipeline hijau, screenshot PR checks/branch protection.
+  - [ ] Slide 5 Deployment: screenshot 2 project Vercel, live URL frontend, API `/health`, diagram arsitektur.
+  - [ ] Slide 6 Logging: screenshot `/admin/logs`, tabel `app_logs`, 3 kasus debugging (S-03).
+  - [ ] Simpan screenshot ke `docs/uas/evidence/` dan kirim ke Hanif.
+  - [ ] Review deck bersama Hanif; pastikan tidak ada placeholder.
+- **Acceptance:** slide 4–6 punya bukti asli dari aplikasi yang berjalan; Hanif bisa langsung memakai.
+- **Commit:** `docs: tambah materi teknis ppt uas`
+- **Evidence:** `04-ci-workflow.png`, `05-ci-run-green.png`, `07-vercel-frontend.png`, `08-vercel-backend.png`, `10-log-viewer.png`, `11-debug-case-1.png`…`13-debug-case-3.png`.
 
 ### H-15 — Smoke test production + evidence
 - **Branch:** `test_smoke-production/05-12-2026`
@@ -1157,8 +1186,8 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 | 5 | 03 Des | F-11 API docs + mulai F-12 logger | H-08 backend CV + H-09 UI CV | CV upload end-to-end |
 | 6 | 04 Des | F-12 logging, F-13 test, F-14 CI | H-10 backend notifikasi + H-11 UI notifikasi | Notifikasi + logging + CI |
 | 7 | 05 Des | F-15 deploy | H-12 log viewer, H-13 QA, H-14 cleanup, H-15 smoke | Production live |
-| 8 | 06 Des | S-03 debugging, review | H-16, H-17 slide | Kasus + slide awal |
-| 9 | 07 Des | Review teknis slide | H-18, H-19, H-20 | Slide CI/CD/deploy/log |
+| 8 | 06 Des | S-03 debugging + F-16 materi slide 4–6 | H-16, H-17 slide | Kasus + slide awal |
+| 9 | 07 Des | F-16 final + review deck | H-18, H-19, H-20 | Slide CI/CD/deploy/log |
 | 10 | 08 Des | S-04 rollback, S-06 security | H-21, H-22 export | Deck final |
 | 11 | 09 Des | Buffer fix | Buffer fix | Stabil |
 | 12 | 10 Des | S-05 rehearsal | S-05 rehearsal | Siap demo |
@@ -1266,6 +1295,27 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 - **F-03 (scaffold API):** `backend/` Express 5 + TypeScript + `/health` selesai. `backend` lint, typecheck, 1 test, build, dan smoke test `/health` = 200 lulus. Vercel config (`api/index.ts`, `vercel.json`, region `sin1`) siap.
 - **F-04 (auth):** `createUserClient` + `createAdminClient`, `requireAuth`, `requireRole`, dan `GET /auth/me` selesai. Lint, typecheck, 3 test, build lulus. Smoke test: `/health` 200, `/auth/me` tanpa token 401, token invalid 401. Login akun demo gagal (user seed belum tersedia / perlu service role untuk cek), bukan error kode.
 - **F-05 (hardening):** `AppError`, `asyncHandler`, `request-id`, validasi Zod, `error-handler`, dan 404 JSON selesai. Lint, typecheck, 5 test, build lulus. Smoke test: health 200, 404 JSON, header `X-Request-Id` terisi.
+
+### Crosscheck Farid vs Ketentuan UAS (29 Nov 2026)
+
+| Requirement UAS | Task Farid | Status | Catatan |
+|---|---|---|---|
+| R1 Backend + backlog | F-01, F-02, F-06–F-11, F-13 | **Partial** | F-01 terverifikasi; F-06–F-11 & F-13 belum. F-06 harus copy-first agar frontend tidak rusak. |
+| R2 CI/CD GitHub Actions | F-14 | **Pending** | Workflow build + lint frontend/backend belum dibuat. |
+| R3 Deployment Vercel | F-15 | **Pending** | Vercel Root Directory frontend/backend belum diubah; backend project belum dibuat. |
+| R4 Logging custom | F-12 | **Pending** | Tabel `app_logs`, logger, endpoint `/admin/logs` belum ada. |
+| R5 Demo final | F-15, S-03, S-05 | **Partial** | Live 200; fitur baru + demo end-to-end belum. |
+| PPT poin 4–6 | F-16 | **Pending** | Materi CI/CD, deployment, logging + screenshot belum. |
+| Disclaimer commit | S-07 | **Partial** | Farid sudah 5 commit UAS; Hanif belum mulai. |
+
+**Kesimpulan crosscheck:** rencana Farid sudah mencakup **semua 5 requirement UAS + dukungan PPT**, tetapi **belum siap dieksekusi 100%** karena:
+1. F-01 masih butuh **service role key + seed/demo user** (login demo saat ini gagal).
+2. F-02 masih butuh **Vercel Root Directory = `frontend`** (manual dashboard).
+3. F-06 harus **copy-first**; penghapusan salinan frontend menunggu H-14 (Hanif).
+4. F-12/F-14/F-15 belum dibuat — ini inti requirement R2–R4.
+5. F-16 ditambahkan karena sebelumnya materi teknis PPT belum punya task Farid.
+
+**Gap yang sudah diperbaiki di dokumen ini:** F-01 status aktual, F-02 checklist + Vercel root, F-06 copy-first + DI repository, F-15 integrasi H-08/H-10 + Vercel root, dan F-16 materi teknis PPT/evidence.
 
 ---
 
