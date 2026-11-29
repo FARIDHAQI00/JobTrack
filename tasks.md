@@ -602,14 +602,15 @@ Posisi file:
 ### F-07 — Endpoint jobs
 - **Depends on:** F-06
 - **Branch:** `feat_backend-jobs/01-12-2026`
+- **Status 29 Nov:** selesai — `GET /jobs`, `GET /jobs/:id`, `GET /companies/by-name/:name` teruji dengan Supabase cloud. Lint/typecheck/21 test/build lulus.
 - **Langkah:**
-  - [ ] `GET /jobs` dengan filter `q`, `category`, `location`, `employmentType`, `status`, pagination.
-  - [ ] `GET /jobs/:id` (OPEN atau owner).
-  - [ ] `GET /companies/by-name/:name`.
-  - [ ] `GET /employer/jobs`, `GET /employer/jobs/:id`.
-  - [ ] `POST /employer/jobs`, `PATCH /employer/jobs/:id`, `POST /employer/jobs/:id/close`, `DELETE /employer/jobs/:id`.
-  - [ ] Zod schema untuk create/update; validasi salary min/max, employment type.
-  - [ ] Ownership check di service (bukan hanya RLS).
+  - [x] `GET /jobs` dengan filter `q`, `category`, `location`, `employmentType`, `status`, pagination.
+  - [x] `GET /jobs/:id` (OPEN atau owner).
+  - [x] `GET /companies/by-name/:name`.
+  - [x] `GET /employer/jobs`, `GET /employer/jobs/:id`.
+  - [x] `POST /employer/jobs`, `PATCH /employer/jobs/:id`, `POST /employer/jobs/:id/close`, `DELETE /employer/jobs/:id`.
+  - [x] Zod schema untuk create/update; validasi salary min/max, employment type.
+  - [x] Ownership check di service (bukan hanya RLS).
 - **Acceptance:** CRUD jalan; employer lain tidak bisa edit/delete; job CLOSED hilang dari listing publik.
 - **Commit:** `feat: tambah endpoint jobs dan employer jobs`
 
