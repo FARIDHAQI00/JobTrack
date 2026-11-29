@@ -642,10 +642,11 @@ Posisi file:
 ### F-10 — Endpoint dashboard agregasi
 - **Depends on:** F-07, F-08, F-09
 - **Branch:** `feat_backend-dashboards/02-12-2026`
+- **Status 29 Nov:** selesai — endpoint terpasang, applicants per job diambil dengan satu query `.in("job_id", ids)`, 401 teruji, build sukses.
 - **Langkah:**
-  - [ ] `GET /seeker/dashboard`: profil, statistik lamaran, lamaran terbaru, saved jobs.
-  - [ ] `GET /employer/dashboard`: company, KPI (open jobs, applicants, interview), pipeline, recent applications, kandidat interview.
-  - [ ] Query efisien (hindari N+1), batasi data yang dikirim.
+  - [x] `GET /seeker/dashboard`: profil, statistik lamaran, lamaran terbaru, saved jobs, rekomendasi.
+  - [x] `GET /employer/dashboard`: company, KPI (open jobs, applicants, interview), pipeline, recent applications, kandidat interview.
+  - [x] Query efisien: `findByJobIds` satu query untuk semua job; batasi data yang dikirim.
 - **Acceptance:** satu request cukup untuk render dashboard; response < 500ms di data seed.
 - **Commit:** `feat: tambah endpoint agregasi dashboard`
 

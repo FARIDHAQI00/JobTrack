@@ -27,6 +27,7 @@ interface ProfileEmbed {
 
 interface ApplicantRow {
   id: string;
+  job_id: string;
   status: ApplicationStatus;
   applied_at: string;
   cover_letter: string | null;
@@ -42,6 +43,20 @@ function firstOf<T>(value: T | T[] | null): T | null {
 
 const APPLICATION_SELECT =
   "id, job_id, status, applied_at, updated_at, jobs ( title, companies ( name ) )";
+
+function toApplicant(row: ApplicantRow): Applicant {
+  const profile = firstOf(row.profiles);
+  const seekerProfile = firstOf(profile?.seeker_profiles ?? null);
+  return {
+    id: row.id,
+    jobId: row.job_id,
+    name: seekerProfile?.full_name ?? "Pelamar",
+    email: profile?.email,
+    status: row.status,
+    appliedAt: row.applied_at,
+    coverLetter: row.cover_letter ?? undefined,
+  };
+}
 
 function toSummary(row: ApplicationRow): ApplicationSummary {
   const job = firstOf(row.jobs);
@@ -83,7 +98,7 @@ export class SupabaseApplicationRepository implements ApplicationRepository {
     const { data, error } = await supabase
       .from("applications")
       .select(
-        "id, status, applied_at, cover_letter, profiles ( email, seeker_profiles ( full_name ) )"
+        "id, job_id, status, applied_at, cover_letter, profiles ( email, seeker_profiles ( full_name ) )"
       )
       .eq("job_id", jobId)
       .order("applied_at", { ascending: false })
@@ -93,18 +108,28 @@ export class SupabaseApplicationRepository implements ApplicationRepository {
       throw new Error(`Gagal memuat kandidat: ${error.message}`);
     }
 
-    return (data ?? []).map((row) => {
-      const profile = firstOf(row.profiles);
-      const seekerProfile = firstOf(profile?.seeker_profiles ?? null);
-      return {
-        id: row.id,
-        name: seekerProfile?.full_name ?? "Pelamar",
-        email: profile?.email,
-        status: row.status,
-        appliedAt: row.applied_at,
-        coverLetter: row.cover_letter ?? undefined,
-      };
-    });
+    return (data ?? []).map(toApplicant);
+  }
+
+  async findByJobIds(jobIds: string[]): Promise<Applicant[]> {
+    if (jobIds.length === 0) {
+      return [];
+    }
+
+    const { data, error } = await this.supabase
+      .from("applications")
+      .select(
+        "id, job_id, status, applied_at, cover_letter, profiles ( email, seeker_profiles ( full_name ) )"
+      )
+      .in("job_id", jobIds)
+      .order("applied_at", { ascending: false })
+      .returns<ApplicantRow[]>();
+
+    if (error) {
+      throw new Error(`Gagal memuat kandidat: ${error.message}`);
+    }
+
+    return (data ?? []).map(toApplicant);
   }
 
   async findById(

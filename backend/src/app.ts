@@ -12,10 +12,12 @@ import { registerFeatureRoutes } from "./modules";
 import authRoutes from "./routes/auth.routes";
 import companiesRoutes from "./routes/companies.routes";
 import employerApplicationsRoutes from "./routes/employer-applications.routes";
+import employerDashboardRoutes from "./routes/employer-dashboard.routes";
 import employerJobsRoutes from "./routes/employer-jobs.routes";
 import employerProfileRoutes from "./routes/employer-profile.routes";
 import jobsRoutes from "./routes/jobs.routes";
 import seekerApplicationsRoutes from "./routes/seeker-applications.routes";
+import seekerDashboardRoutes from "./routes/seeker-dashboard.routes";
 import seekerJobsRoutes from "./routes/seeker-jobs.routes";
 import seekerProfileRoutes from "./routes/seeker-profile.routes";
 import seekerSavedJobsRoutes from "./routes/seeker-saved-jobs.routes";
@@ -58,10 +60,12 @@ app.get("/health", (_req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/jobs", jobsRoutes);
+app.use("/seeker/dashboard", seekerDashboardRoutes);
 app.use("/seeker/jobs", seekerJobsRoutes);
 app.use("/seeker/applications", seekerApplicationsRoutes);
 app.use("/seeker/saved-jobs", seekerSavedJobsRoutes);
 app.use("/seeker/profile", seekerProfileRoutes);
+app.use("/employer/dashboard", employerDashboardRoutes);
 app.use("/employer/jobs", employerJobsRoutes);
 app.use("/employer/applications", employerApplicationsRoutes);
 app.use("/employer/profile", employerProfileRoutes);

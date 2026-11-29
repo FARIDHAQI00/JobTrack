@@ -69,6 +69,16 @@ export class MockApplicationRepository implements ApplicationRepository {
       });
   }
 
+  async findByJobIds(jobIds: string[]): Promise<Applicant[]> {
+    const results = await Promise.all(
+      jobIds.map(async (jobId) => {
+        const applicants = await this.findByJob(jobId);
+        return applicants.map((applicant) => ({ ...applicant, jobId }));
+      })
+    );
+    return results.flat();
+  }
+
   async findById(applicationId: string): Promise<ApplicationSummary | null> {
     const store = getMockStore();
     const record = store.applications.find(
