@@ -9,6 +9,22 @@ function requireEnv(value: string | undefined, name: string): string {
 }
 
 /**
+ * Client anon tanpa token user. Dipakai endpoint publik (jobs, company).
+ * RLS tetap aktif; hanya data publik yang bisa dibaca.
+ */
+export function createAnonClient(): SupabaseClient {
+  const url = requireEnv(env.SUPABASE_URL, "SUPABASE_URL");
+  const anonKey = requireEnv(env.SUPABASE_ANON_KEY, "SUPABASE_ANON_KEY");
+
+  return createClient(url, anonKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  });
+}
+
+/**
  * Client dengan token user. RLS tetap aktif, jadi akses data mengikuti
  * policy Supabase untuk user tersebut.
  */

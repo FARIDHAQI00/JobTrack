@@ -585,16 +585,17 @@ Posisi file:
 - **Branch:** `feat_backend-data-layer/01-12-2026`
 - **Depends on:** F-04 (Supabase client), F-05 (error handler)
 - **Strategi:** **salin dulu, jangan pindahkan** — frontend masih memakai file aslinya sampai Hanif menyelesaikan H-01…H-07. Penghapusan salinan frontend dilakukan Hanif di H-14.
+- **Status 29 Nov:** selesai — 21 test backend lulus, lint/typecheck/build lulus, frontend tidak diubah.
 - **Langkah:**
-  - [ ] Salin `frontend/src/domain/*` yang dipakai backend → `backend/src/domain/`.
-  - [ ] Salin `frontend/src/repositories/*` (Supabase + mock) → `backend/src/repositories/`.
-  - [ ] Salin `frontend/src/services/*` → `backend/src/services/`.
-  - [ ] Refactor repository Supabase: constructor menerima `SupabaseClient`; ganti `await createClient()` dengan `this.supabase`.
-  - [ ] Buat factory `createServices(accessToken)` di `backend/src/repositories/index.ts`: `createUserClient(accessToken)` → repository → service. Jangan taruh `req` di dalam repository.
-  - [ ] Ganti import `@/...` menjadi relative import; tidak boleh ada import `next/*` di backend.
-  - [ ] Copy unit test service ke `backend/tests/` dan sesuaikan import/factory.
-  - [ ] Pertahankan mock repository hanya untuk unit test.
-  - [ ] Pastikan frontend masih build & 36 test lulus setelah penyalinan (file frontend tidak diubah).
+  - [x] Salin `frontend/src/domain/*` yang dipakai backend → `backend/src/domain/`.
+  - [x] Salin `frontend/src/repositories/*` (Supabase + mock) → `backend/src/repositories/`.
+  - [x] Salin `frontend/src/services/*` → `backend/src/services/`.
+  - [x] Refactor repository Supabase: constructor menerima `SupabaseClient`; ganti `await createClient()` dengan `this.supabase`.
+  - [x] Buat factory `createServices(accessToken?)` di `backend/src/repositories/index.ts`: `createUserClient`/`createAnonClient` → repository → service.
+  - [x] Ganti import `@/...` menjadi relative import; tidak ada import `next/*` di backend.
+  - [x] Copy unit test service ke `backend/src/services/` dan sesuaikan import/factory.
+  - [x] Pertahankan mock repository hanya untuk unit test.
+  - [x] Pastikan frontend masih build & 36 test lulus (file frontend tidak diubah).
 - **Acceptance:** service test backend lulus; frontend tetap build; tidak ada import `next/*` atau `@/` di `backend/src`.
 - **Commit:** `refactor: salin domain repository dan service ke backend`
 
