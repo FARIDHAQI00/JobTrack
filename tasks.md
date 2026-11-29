@@ -1321,27 +1321,39 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 - **F-03 (scaffold API):** `backend/` Express 5 + TypeScript + `/health` selesai. `backend` lint, typecheck, 1 test, build, dan smoke test `/health` = 200 lulus. Vercel config (`api/index.ts`, `vercel.json`, region `sin1`) siap.
 - **F-04 (auth):** `createUserClient` + `createAdminClient`, `requireAuth`, `requireRole`, dan `GET /auth/me` selesai. Lint, typecheck, 3 test, build lulus. Smoke test: `/health` 200, `/auth/me` tanpa token 401, token invalid 401. Login akun demo gagal (user seed belum tersedia / perlu service role untuk cek), bukan error kode.
 - **F-05 (hardening):** `AppError`, `asyncHandler`, `request-id`, validasi Zod, `error-handler`, dan 404 JSON selesai. Lint, typecheck, 5 test, build lulus. Smoke test: health 200, 404 JSON, header `X-Request-Id` terisi.
+- **F-06 (data layer):** copy domain/repository/service ke backend + DI `SupabaseClient` + factory. 21 test lulus. Commit `cab913e`.
+- **F-07 (jobs):** endpoint jobs/employer jobs/companies; smoke test Supabase cloud. Commit `a1cc643`.
+- **F-08 (applications):** apply, list, applicants, status transition; 401 teruji. Commit `9acacac`.
+- **F-09 (profiles/saved):** saved jobs, seeker profile, company profile. Commit `a3f9b57`.
+- **F-10 (dashboards):** agregasi seeker/employer + `findByJobIds` satu query. Commit `346696d`.
+- **F-11 (API docs):** OpenAPI + Swagger UI + 23 test. Commit `7ff5106`.
+- **F-12 (logging):** `app_logs`, custom logger, request logger, admin logs, redaction test. Commit `33eddba`.
+- **F-13 (seed/regression):** sample app_logs, 27 test, audit 0 vulnerability (Zod 4.6.7). Commit `ea7a8a4`.
+- **F-14 (CI/CD):** `ci.yml` frontend/backend/supabase/deploy, badge, docs. Commit `84b8163`.
+- **F-15 (deployment):** env example, `vercel.json`, deployment docs, README. Commit `d20c083`.
+- **F-16 (PPT teknis):** slide 4–6 + handoff. Commit `ae14a6b`.
 
 ### Crosscheck Farid vs Ketentuan UAS (29 Nov 2026)
 
 | Requirement UAS | Task Farid | Status | Catatan |
 |---|---|---|---|
-| R1 Backend + backlog | F-01, F-02, F-06–F-11, F-13 | **Partial** | F-01 terverifikasi; F-06–F-11 & F-13 belum. F-06 harus copy-first agar frontend tidak rusak. |
-| R2 CI/CD GitHub Actions | F-14 | **Pending** | Workflow build + lint frontend/backend belum dibuat. |
-| R3 Deployment Vercel | F-15 | **Pending** | Vercel Root Directory frontend/backend belum diubah; backend project belum dibuat. |
-| R4 Logging custom | F-12 | **Pending** | Tabel `app_logs`, logger, endpoint `/admin/logs` belum ada. |
-| R5 Demo final | F-15, S-03, S-05 | **Partial** | Live 200; fitur baru + demo end-to-end belum. |
-| PPT poin 4–6 | F-16 | **Pending** | Materi CI/CD, deployment, logging + screenshot belum. |
-| Disclaimer commit | S-07 | **Partial** | Farid sudah 5 commit UAS; Hanif belum mulai. |
+| R1 Backend + backlog | F-01, F-02, F-06–F-11, F-13 | **Partial** | F-06–F-11 selesai; F-01 butuh seed/demo user; F-02 butuh Vercel root; F-13 reset DB butuh Docker. |
+| R2 CI/CD GitHub Actions | F-14 | **Config done** | `ci.yml` valid, test/build lokal lulus; screenshot menunggu push. |
+| R3 Deployment Vercel | F-15 | **Config done** | Config + docs siap; deploy aktual menunggu Vercel login/root directory. |
+| R4 Logging custom | F-12 | **Done (code)** | Logger + `app_logs` + `/admin/logs` selesai; persist cloud menunggu service role key. |
+| R5 Demo final | F-15, S-03, S-05 | **Partial** | Live 200; fitur baru Hanif + demo end-to-end belum. |
+| PPT poin 4–6 | F-16 | **Content done** | Slide 4–6 siap; screenshot asli menunggu CI/deploy/log. |
+| Disclaimer commit | S-07 | **Partial** | Farid sudah 21+ commit UAS; Hanif belum mulai. |
 
-**Kesimpulan crosscheck:** rencana Farid sudah mencakup **semua 5 requirement UAS + dukungan PPT**, tetapi **belum siap dieksekusi 100%** karena:
-1. F-01 masih butuh **service role key + seed/demo user** (login demo saat ini gagal).
-2. F-02 masih butuh **Vercel Root Directory = `frontend`** (manual dashboard).
-3. F-06 harus **copy-first**; penghapusan salinan frontend menunggu H-14 (Hanif).
-4. F-12/F-14/F-15 belum dibuat — ini inti requirement R2–R4.
-5. F-16 ditambahkan karena sebelumnya materi teknis PPT belum punya task Farid.
+**Kesimpulan:** semua task Farid yang bisa dikerjakan dari sisi kode/config **sudah selesai**. Sisa pekerjaan bersifat eksternal/manual:
+1. **Service role key** Supabase → seed cloud, persist `app_logs`, storage CV, admin logs.
+2. **Seed/demo user** → login demo + data 6 lowongan.
+3. **Vercel Root Directory** frontend/backend + deploy → bukti URL & screenshot.
+4. **Push branch** → GitHub Actions berjalan → screenshot pipeline.
+5. **Docker** → `supabase db reset` + `supabase test db` (pgTAP) lokal.
+6. **Hanif** → backend/frontend CV + notifikasi, lalu H-14 hapus salinan backend dari frontend.
 
-**Gap yang sudah diperbaiki di dokumen ini:** F-01 status aktual, F-02 checklist + Vercel root, F-06 copy-first + DI repository, F-15 integrasi H-08/H-10 + Vercel root, dan F-16 materi teknis PPT/evidence.
+**Gap yang sudah diperbaiki di dokumen ini:** F-01 status aktual, F-02 checklist + Vercel root, F-06 copy-first + DI repository, F-15 integrasi H-08/H-10 + Vercel root, F-16 materi teknis PPT/evidence, dan dependensi F-07–F-15.
 
 ---
 
