@@ -1,17 +1,19 @@
 import cors from "cors";
-import express, {
-  type NextFunction,
-  type Request,
-  type Response,
-} from "express";
+import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { env } from "./config/env";
+import {
+  errorHandler,
+  notFoundHandler,
+} from "./middleware/error-handler";
+import { requestId } from "./middleware/request-id";
 import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
 app.disable("x-powered-by");
+app.use(requestId);
 app.use(helmet());
 app.use(
   cors({
@@ -46,25 +48,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/auth", authRoutes);
 
-app.use((_req, res) => {
-  res.status(404).json({
-    error: {
-      code: "NOT_FOUND",
-      message: "Endpoint tidak ditemukan.",
-    },
-  });
-});
-
-app.use(
-  (error: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    console.error("[jobtrack-api] Unhandled error:", error);
-    res.status(500).json({
-      error: {
-        code: "INTERNAL_ERROR",
-        message: "Terjadi kesalahan pada server.",
-      },
-    });
-  }
-);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

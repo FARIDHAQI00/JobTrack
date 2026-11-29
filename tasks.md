@@ -1265,6 +1265,7 @@ Simpan di `docs/uas/evidence/` (jangan simpan secret/token di screenshot).
 - **Sisa F-02:** pindahkan kode backend dari `frontend/src` ke `backend/src` (dilakukan bertahap di F-06), update Vercel Root Directory ke `frontend` (manual dashboard), sinkronisasi dokumen path.
 - **F-03 (scaffold API):** `backend/` Express 5 + TypeScript + `/health` selesai. `backend` lint, typecheck, 1 test, build, dan smoke test `/health` = 200 lulus. Vercel config (`api/index.ts`, `vercel.json`, region `sin1`) siap.
 - **F-04 (auth):** `createUserClient` + `createAdminClient`, `requireAuth`, `requireRole`, dan `GET /auth/me` selesai. Lint, typecheck, 3 test, build lulus. Smoke test: `/health` 200, `/auth/me` tanpa token 401, token invalid 401. Login akun demo gagal (user seed belum tersedia / perlu service role untuk cek), bukan error kode.
+- **F-05 (hardening):** `AppError`, `asyncHandler`, `request-id`, validasi Zod, `error-handler`, dan 404 JSON selesai. Lint, typecheck, 5 test, build lulus. Smoke test: health 200, 404 JSON, header `X-Request-Id` terisi.
 
 ---
 
