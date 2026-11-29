@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../lib/errors";
+import { logger } from "../lib/logger";
 
 export function notFoundHandler(req: Request, res: Response): void {
   res.status(404).json({
@@ -23,10 +24,15 @@ export function errorHandler(
       : new AppError("INTERNAL_ERROR", "Terjadi kesalahan pada server.", 500);
 
   if (appError.statusCode >= 500) {
-    console.error(
-      `[jobtrack-api] ${req.requestId ?? "-"} ${req.method} ${req.originalUrl}`,
-      error
-    );
+    logger.error("api.error", appError.message, {
+      requestId: req.requestId,
+      userId: req.user?.id,
+      role: req.user?.role,
+      method: req.method,
+      path: req.originalUrl,
+      statusCode: appError.statusCode,
+      error,
+    });
   }
 
   res.status(appError.statusCode).json({

@@ -95,6 +95,38 @@ export async function requireAuth(
 }
 
 /**
+ * Batasi endpoint ke admin (allowlist email di env ADMIN_EMAILS).
+ * Wajib dipakai setelah `requireAuth`.
+ */
+export function requireAdmin(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+  if (!req.user) {
+    res.status(401).json({
+      error: {
+        code: "UNAUTHORIZED",
+        message: "Autentikasi diperlukan.",
+      },
+    });
+    return;
+  }
+
+  if (!req.user.isAdmin) {
+    res.status(403).json({
+      error: {
+        code: "FORBIDDEN",
+        message: "Hanya admin yang dapat mengakses resource ini.",
+      },
+    });
+    return;
+  }
+
+  next();
+}
+
+/**
  * Batasi endpoint ke role tertentu. Wajib dipakai setelah `requireAuth`.
  */
 export function requireRole(...roles: UserRole[]) {

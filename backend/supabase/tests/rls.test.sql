@@ -7,7 +7,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(12);
+select plan(14);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures tambahan: employer & seeker dari perusahaan lain
@@ -226,6 +226,29 @@ select is(
   ),
   'SCREENING',
   'status lamaran tidak berubah setelah percobaan update oleh seeker'
+);
+
+-- ---------------------------------------------------------------------------
+-- 13-14. app_logs: authenticated tidak boleh membaca/menulis
+-- ---------------------------------------------------------------------------
+reset role;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}';
+
+select is(
+  (select count(*)::int from public.app_logs),
+  0,
+  'authenticated tidak melihat app_logs'
+);
+
+select throws_ok(
+  $$
+    insert into public.app_logs (level, event)
+    values ('info', 'test')
+  $$,
+  '42501',
+  null,
+  'authenticated tidak dapat insert app_logs'
 );
 
 select * from finish();

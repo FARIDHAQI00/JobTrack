@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { asyncHandler } from "../lib/async-handler";
 import { AppError } from "../lib/errors";
+import { logger } from "../lib/logger";
 import { getParam } from "../lib/params";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { attachServices } from "../middleware/services";
@@ -29,6 +30,12 @@ router.post(
       throw AppError.badRequest(result.error);
     }
 
+    logger.info("application.created", undefined, {
+      requestId: req.requestId,
+      userId: req.user!.id,
+      role: req.user!.role,
+      metadata: { jobId: getParam(req, "id") },
+    });
     res.status(201).json({ data: { applied: true } });
   })
 );

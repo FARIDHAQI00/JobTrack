@@ -9,7 +9,9 @@ import {
   errorHandler,
   notFoundHandler,
 } from "./middleware/error-handler";
+import adminLogsRoutes from "./routes/admin-logs.routes";
 import { requestId } from "./middleware/request-id";
+import { requestLogger } from "./middleware/request-logger";
 import { registerFeatureRoutes } from "./modules";
 import authRoutes from "./routes/auth.routes";
 import companiesRoutes from "./routes/companies.routes";
@@ -28,6 +30,7 @@ const app = express();
 
 app.disable("x-powered-by");
 app.use(requestId);
+app.use(requestLogger);
 app.use(helmet());
 app.use(
   cors({
@@ -72,6 +75,7 @@ app.use("/employer/jobs", employerJobsRoutes);
 app.use("/employer/applications", employerApplicationsRoutes);
 app.use("/employer/profile", employerProfileRoutes);
 app.use("/companies", companiesRoutes);
+app.use("/admin/logs", adminLogsRoutes);
 registerFeatureRoutes(app);
 
 app.get("/openapi.json", (_req, res) => {

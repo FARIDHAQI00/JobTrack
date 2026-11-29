@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { asyncHandler } from "../lib/async-handler";
 import { AppError } from "../lib/errors";
+import { logger } from "../lib/logger";
 import { getParam } from "../lib/params";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { attachServices } from "../middleware/services";
@@ -33,6 +34,15 @@ router.patch(
       throw AppError.badRequest(result.error);
     }
 
+    logger.info("application.status_changed", undefined, {
+      requestId: req.requestId,
+      userId: req.user!.id,
+      role: req.user!.role,
+      metadata: {
+        applicationId: getParam(req, "id"),
+        status: body.status,
+      },
+    });
     res.status(200).json({ data: { updated: true } });
   })
 );

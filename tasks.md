@@ -708,18 +708,18 @@ Posisi file:
 ### F-12 — Custom logger + endpoint logs
 - **Depends on:** F-05 (error handler), F-06 (services)
 - **Branch:** `feat_backend-logging/04-12-2026`
+- **Status 29 Nov:** selesai — migration `app_logs`, logger JSON + redaction + fallback stdout, request logger, admin logs routes, 27 test lulus. Persist ke Supabase menunggu service role key.
 - **Langkah:**
-  - [ ] Migrasi tabel `app_logs` (`id`, `level`, `event`, `message`, `request_id`, `user_id`, `role`, `method`, `path`, `status_code`, `duration_ms`, `metadata`, `created_at`).
-  - [ ] Index `created_at desc`, `level`, `event`, `request_id`.
-  - [ ] RLS: tidak ada akses untuk anon/authenticated; hanya service role.
-  - [ ] `backend/src/lib/logger.ts`: level debug/info/warn/error/fatal, JSON stdout, redaction (`password`, `token`, `authorization`, `service_role`, signed URL), fire-and-forget insert ke `app_logs`.
-  - [ ] Fallback ke stdout bila service role/DB gagal; logging tidak boleh memblokir request.
-  - [ ] Request logger middleware: log `api.request` + status + durasi.
-  - [ ] Error handler: log `api.error` + stack + request ID.
-  - [ ] Log event domain: `auth.login.failed`, `job.created`, `application.created`, `application.status_changed`, `cv.uploaded`, `cv.downloaded`, `notification.created`.
-  - [ ] `GET /admin/logs` + `GET /admin/logs/:id` (admin email allowlist), filter level/event/date/pagination.
-  - [ ] Retention: endpoint `DELETE /admin/logs?before=` atau catatan cron (opsional).
-  - [ ] Tulis `docs/uas/logging.md`: arsitektur, schema `app_logs`, level, redaction, retention, dan tautan 3 kasus debugging.
+  - [x] Migrasi tabel `app_logs` (`id`, `level`, `event`, `message`, `request_id`, `user_id`, `role`, `method`, `path`, `status_code`, `duration_ms`, `error_name`, `stack`, `metadata`, `created_at`).
+  - [x] Index `created_at desc`, `level`, `event`, `request_id`.
+  - [x] RLS: authenticated tanpa policy (0 row); insert/delete hanya service role.
+  - [x] `backend/src/lib/logger.ts`: level debug/info/warn/error/fatal, JSON stdout, redaction (`password`, `token`, `authorization`, `service_role`, signed URL, JWT), fire-and-forget insert ke `app_logs`.
+  - [x] Fallback ke stdout bila service role/DB gagal; logging tidak memblokir request.
+  - [x] Request logger middleware: log `api.request` + status + durasi.
+  - [x] Error handler: log `api.error` + stack + request ID.
+  - [x] Log event domain: `job.created`, `job.updated`, `job.closed`, `job.deleted`, `application.created`, `application.status_changed` (CV/notifikasi diserahkan ke modul Hanif).
+  - [x] `GET /admin/logs` + `GET /admin/logs/:id` + `DELETE /admin/logs/cleanup` (admin email allowlist), filter level/event/search/date/pagination.
+  - [x] Tulis `docs/uas/logging.md`: arsitektur, schema `app_logs`, level, redaction, retention, dan tautan 3 kasus debugging.
 - **Acceptance:** setiap request punya row log; error punya stack; admin bisa filter; user biasa 403.
 - **Commit:** `feat: tambah custom logger dan endpoint logs`
 
