@@ -31,13 +31,16 @@ Script membuat:
 
 ### 1.1 Ambil kredensial
 
-Supabase Dashboard → **Project Settings → API**:
+Supabase Dashboard → **Project Settings → API Keys**:
 
 - `Project URL` → `https://<ref>.supabase.co`
-- `anon public` → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `service_role` → **hanya backend** (`SUPABASE_SERVICE_ROLE_KEY`)
+- **Publishable key** (`sb_publishable_...`) → `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `SUPABASE_ANON_KEY`
+- **Secret key** (`sb_secret_...`) → **hanya backend** (`SUPABASE_SERVICE_ROLE_KEY`)
 
-> Jangan pernah menaruh `service_role` di frontend/Vercel frontend/`NEXT_PUBLIC_*`.
+> Supabase sudah memakai format key baru. `service_role` sekarang ada di bagian **Secret keys**.
+> Jika perlu format lama, klik **View legacy API keys** → copy `anon`/`service_role` JWT (`eyJ...`).
+
+> Jangan pernah menaruh secret/service role di frontend/Vercel frontend/`NEXT_PUBLIC_*`.
 
 ### 1.2 Auth URL
 
@@ -89,6 +92,15 @@ select count(*) from public.jobs; -- minimal 6
 select id, email from public.profiles; -- 2 akun demo
 select count(*) from public.app_logs; -- 4 sample
 ```
+
+Cek key + akses backend:
+
+```bash
+cd backend
+npm run check:supabase
+```
+
+Output yang diharapkan: `Secret key valid`, `app_logs rows`, `profiles rows`.
 
 Akun demo:
 

@@ -107,9 +107,16 @@ node scripts/sync-env.mjs
 cd backend
 supabase start               # butuh Docker
 supabase db reset            # jalankan migration + seed
+npm run check:supabase       # cek secret key + akses app_logs/profiles
 ```
 
 `SUPABASE_SERVICE_ROLE_KEY` hanya ada di `backend/.env`; jangan pernah menaruhnya di frontend.
+
+Supabase key baru:
+
+- **Publishable key** (`sb_publishable_...`) = pengganti anon → `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- **Secret key** (`sb_secret_...`) = pengganti service_role → `SUPABASE_SERVICE_ROLE_KEY`.
+- Legacy `anon`/`service_role` JWT masih tersedia lewat **View legacy API keys**.
 
 Detail: `docs-blueprint/supabase.md` (auth, RLS, migration, storage).
 
