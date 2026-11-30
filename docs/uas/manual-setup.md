@@ -6,10 +6,24 @@
 ## 0. Prasyarat
 
 - Repo: `https://github.com/FARIDHAQI00/JobTrack`
-- Branch: `chore_setup-uas/29-11-2026` (PR #9)
+- Branch: `main` (PR #9 sudah merged)
 - Akun Vercel: `haqiff16-2628s-projects` (atau akun yang punya project JobTrack)
 - Akun Supabase project `qplsfdrnftpbbvfrooma`
 - Akses GitHub untuk merge PR
+
+### 0.1 Local env (satu file di root)
+
+```bash
+cp .env.example .env.local
+# edit root .env.local — ada section FRONTEND dan BACKEND
+node scripts/sync-env.mjs
+```
+
+Script membuat:
+- `frontend/.env.local` (hanya key FE)
+- `backend/.env` (hanya key BE, termasuk service role)
+
+`npm run dev` di frontend/backend juga otomatis sync lewat `predev`.
 
 ---
 

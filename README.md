@@ -41,17 +41,41 @@ Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**:
 
 ```text
 frontend/   # Next.js 16 App Router (UI + server components)
-backend/    # Supabase (migrations, seed, RLS tests) + Express API (menyusul)
+backend/    # Express API + Supabase (migrations, seed, RLS tests)
 docs/       # backlog, sprint, evidence, presentasi
 docs-blueprint/  # dokumen blueprint produk & arsitektur
+scripts/    # sync-env.mjs (master env → FE/BE)
 ```
 
-> **Vercel:** ubah **Root Directory** project ke `frontend` (Project Settings → General → Root Directory), lalu redeploy. Tanpa ini, build Vercel akan mencari `package.json` di root dan gagal.
+> **Vercel:** frontend Root Directory = `frontend`, backend Root Directory = `backend`. Lihat `docs/uas/manual-setup.md`.
+
+## Environment Lokal (Satu File di Root)
+
+```bash
+cp .env.example .env.local
+# isi root .env.local — ada section FE dan BE
+node scripts/sync-env.mjs
+```
+
+- File master: **`.env.local`** (root) — jangan di-commit.
+- Script membuat otomatis:
+  - `frontend/.env.local` (hanya key FE)
+  - `backend/.env` (hanya key BE)
+- `npm run dev` di frontend/backend juga otomatis sync lewat `predev`.
+- Key BE seperti `SUPABASE_SERVICE_ROLE_KEY` **tidak pernah** masuk ke frontend.
 
 ## Menjalankan Lokal
 
 ```bash
 cd frontend
+npm install
+npm run dev
+```
+
+Backend (terminal terpisah):
+
+```bash
+cd backend
 npm install
 npm run dev
 ```
@@ -73,18 +97,19 @@ npm run build       # production build
 npm run start       # jalankan hasil build
 ```
 
-## Supabase (Opsional)
+## Supabase
 
-Aplikasi berjalan dual-mode: mock repository (demo) atau Supabase, dipilih otomatis dari environment.
+Isi kredensial Supabase di **root `.env.local`** (section FE + BE), lalu sync:
 
 ```bash
-cd frontend
-cp .env.example .env.local   # isi dari Supabase dashboard (Settings > API)
+node scripts/sync-env.mjs
 
-cd ../backend
+cd backend
 supabase start               # butuh Docker
 supabase db reset            # jalankan migration + seed
 ```
+
+`SUPABASE_SERVICE_ROLE_KEY` hanya ada di `backend/.env`; jangan pernah menaruhnya di frontend.
 
 Detail: `docs-blueprint/supabase.md` (auth, RLS, migration, storage).
 

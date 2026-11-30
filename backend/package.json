@@ -5,6 +5,8 @@
   "description": "JobTrack REST API (Express + TypeScript + Supabase)",
   "main": "dist/src/index.js",
   "scripts": {
+    "predev": "node ../scripts/sync-env.mjs",
+    "env:sync": "node ../scripts/sync-env.mjs",
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
