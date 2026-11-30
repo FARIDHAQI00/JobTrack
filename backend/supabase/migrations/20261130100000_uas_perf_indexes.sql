@@ -7,6 +7,10 @@ create extension if not exists pg_trgm;
 create index if not exists jobs_company_created_idx
   on public.jobs (company_id, created_at desc);
 
+-- Company lookup by name (detail job / public company).
+create index if not exists companies_name_idx
+  on public.companies (name);
+
 -- Publik: listing lowongan OPEN terbaru.
 create index if not exists jobs_open_created_idx
   on public.jobs (created_at desc)
@@ -23,6 +27,8 @@ create index if not exists jobs_category_trgm_idx
 -- Applicant list per job + riwayat per seeker.
 create index if not exists applications_job_applied_idx
   on public.applications (job_id, applied_at desc);
+create index if not exists applications_job_status_idx
+  on public.applications (job_id, status);
 create index if not exists applications_seeker_applied_idx
   on public.applications (seeker_id, applied_at desc);
 

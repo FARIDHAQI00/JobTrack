@@ -2,12 +2,13 @@
 
 ## Baseline (29–30 Nov 2026)
 
-| Target | Sebelum |
-|---|---|
-| Live `/` (Vercel) | ~1.675 ms |
-| Live `/jobs` (Vercel) | ~1.237 ms |
-| Supabase REST (dari lokal) | ~101–121 ms (setelah warm-up) |
-| Backend lokal `/jobs` | ~90–280 ms |
+| Target | Sebelum | Setelah region `sin1` |
+|---|---|---|
+| Live `/` (Vercel) | ~1.675 ms | ~369–432 ms warm; 1.4 s cold |
+| Live `/jobs` (Vercel) | ~1.237 ms | ~325–728 ms warm; 2.8 s cold pertama |
+| Supabase REST (dari lokal) | ~101–121 ms | ~101–121 ms |
+| Backend lokal `/jobs` | ~90–280 ms | ~90–280 ms |
+| Vercel function region | `sin1::iad1` ❌ | `sin1::sin1` ✅ |
 
 Penyebab utama:
 
