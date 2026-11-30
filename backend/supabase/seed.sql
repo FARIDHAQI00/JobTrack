@@ -200,3 +200,73 @@ values (
   '22222222-2222-2222-2222-222222222222'
 )
 on conflict (job_id, seeker_id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Sample app_logs untuk demo custom logger (F-12/F-13).
+-- Notifikasi demo ditambahkan oleh Hanif lewat seed_notifications.sql (H-10).
+-- ---------------------------------------------------------------------------
+insert into public.app_logs (
+  id, level, event, message, request_id, user_id, role,
+  method, path, status_code, duration_ms, metadata, created_at
+) values
+  (
+    '77777777-7777-7777-7777-777777777701',
+    'info',
+    'api.request',
+    'Request berhasil',
+    'seed-request-001',
+    '22222222-2222-2222-2222-222222222222',
+    'JOB_SEEKER',
+    'GET',
+    '/jobs',
+    200,
+    42,
+    '{"seed":true,"source":"seed.sql"}'::jsonb,
+    now() - interval '3 hours'
+  ),
+  (
+    '77777777-7777-7777-7777-777777777702',
+    'warn',
+    'api.request',
+    'Token tidak valid',
+    'seed-request-002',
+    null,
+    null,
+    'GET',
+    '/auth/me',
+    401,
+    18,
+    '{"seed":true,"reason":"invalid_token"}'::jsonb,
+    now() - interval '2 hours'
+  ),
+  (
+    '77777777-7777-7777-7777-777777777703',
+    'info',
+    'job.created',
+    'Lowongan Frontend dibuat',
+    'seed-request-003',
+    '11111111-1111-1111-1111-111111111111',
+    'EMPLOYER',
+    'POST',
+    '/employer/jobs',
+    201,
+    57,
+    '{"seed":true,"jobId":"44444444-4444-4444-4444-444444444401"}'::jsonb,
+    now() - interval '1 hour'
+  ),
+  (
+    '77777777-7777-7777-7777-777777777704',
+    'error',
+    'api.error',
+    'Contoh error 500 untuk demo debugging',
+    'seed-request-004',
+    null,
+    null,
+    'GET',
+    '/contoh-error',
+    500,
+    120,
+    '{"seed":true,"note":"hapus/abaikan di production"}'::jsonb,
+    now() - interval '30 minutes'
+  )
+on conflict (id) do nothing;

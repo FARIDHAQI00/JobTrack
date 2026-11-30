@@ -1,5 +1,9 @@
 # API Contract
 
+> **Update UAS:** REST API Express sudah ada di `backend/` dan didokumentasikan di
+> `backend/openapi.yaml`, `docs/uas/api-contract.md`, serta Swagger UI `/docs`.
+> Dokumen di bawah adalah kontrak UTS (sebelum pemisahan backend).
+
 > Kontrak logis antara UI dan data layer. Dengan Supabase aktif, operasi data utama berjalan melalui repository → `supabase-js` + RLS (`supabase.md`), bukan REST endpoint. Endpoint di bawah tetap menjadi kontrak resmi untuk Route Handlers bila dibutuhkan (operasi server-side khusus).
 
 ## Data Access Model

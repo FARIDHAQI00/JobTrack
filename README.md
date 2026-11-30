@@ -1,10 +1,13 @@
 # JobTrack
 
+[![CI](https://github.com/FARIDHAQI00/JobTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/FARIDHAQI00/JobTrack/actions/workflows/ci.yml)
+
 Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**: mencari lowongan, melamar, mengelola lowongan, sampai memantau status rekrutmen.
 
 | Informasi | Nilai |
 |---|---|
-| Live URL | https://job-track-ivory-omega.vercel.app (`docs-blueprint/vercel.md`) |
+| Live frontend | https://job-track-ivory-omega.vercel.app |
+| Live API | `https://<backend-vercel>.vercel.app` — isi setelah deploy backend |
 | Docker Hub | [faridhaqi/jobtrack:v1-UTS](https://hub.docker.com/r/faridhaqi/jobtrack) — `docker pull faridhaqi/jobtrack:v1-UTS` (`docs-blueprint/docker.md`) |
 | Demo mode | Tanpa konfigurasi Supabase, aplikasi berjalan dengan data & akun demo |
 
@@ -23,17 +26,32 @@ Mini job portal berbasis web yang mempertemukan **Job Seeker** dan **Employer**:
 | Layer | Teknologi |
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript |
+| Backend API | Express 5 + TypeScript (REST, Zod, Supabase) |
 | UI | Tailwind CSS v4 + shadcn/ui + Lucide |
-| Data | Repository pattern + mock (demo) / Supabase (PostgreSQL + RLS) |
-| Auth | Supabase Auth + fallback demo mode |
-| Hosting | Vercel (production + preview) |
+| Data | Supabase PostgreSQL + RLS (backend service/repository) |
+| Auth | Supabase Auth + Bearer token ke REST API |
+| Hosting | Vercel (frontend + API, production + preview) |
+| CI/CD | GitHub Actions (lint, typecheck, test, build) |
+| Logging | Custom logger JSON + Supabase `app_logs` + `/admin/logs` |
 | Container | Docker (multi-stage, standalone output) |
-| Testing | Vitest + Testing Library |
-| Manajemen | Jira (Scrum, sprint 2 minggu) |
+| Testing | Vitest + Testing Library + Supertest |
+| Manajemen | Jira/GitHub Issues (Scrum, sprint 2 minggu) |
+
+## Struktur Repository
+
+```text
+frontend/   # Next.js 16 App Router (UI + server components)
+backend/    # Supabase (migrations, seed, RLS tests) + Express API (menyusul)
+docs/       # backlog, sprint, evidence, presentasi
+docs-blueprint/  # dokumen blueprint produk & arsitektur
+```
+
+> **Vercel:** ubah **Root Directory** project ke `frontend` (Project Settings → General → Root Directory), lalu redeploy. Tanpa ini, build Vercel akan mencari `package.json` di root dan gagal.
 
 ## Menjalankan Lokal
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -45,7 +63,7 @@ Buka http://localhost:3000. Tanpa environment Supabase, aplikasi otomatis masuk 
 | Job Seeker | `seeker@demo.jobtrack` | `demo1234` |
 | Employer | `employer@demo.jobtrack` | `demo1234` |
 
-Script:
+Script (dijalankan dari `frontend/`):
 
 ```bash
 npm run lint        # ESLint
@@ -60,7 +78,10 @@ npm run start       # jalankan hasil build
 Aplikasi berjalan dual-mode: mock repository (demo) atau Supabase, dipilih otomatis dari environment.
 
 ```bash
+cd frontend
 cp .env.example .env.local   # isi dari Supabase dashboard (Settings > API)
+
+cd ../backend
 supabase start               # butuh Docker
 supabase db reset            # jalankan migration + seed
 ```
@@ -70,6 +91,7 @@ Detail: `docs-blueprint/supabase.md` (auth, RLS, migration, storage).
 ## Docker
 
 ```bash
+cd frontend
 docker build -t faridhaqi/jobtrack:v1-UTS .
 docker run --rm -p 3000:3000 \
   -e NEXT_PUBLIC_SUPABASE_URL=... \
@@ -84,18 +106,22 @@ Tag wajib berakhiran `-UTS`; tanpa env Supabase image berjalan pada demo mode. D
 ## Struktur Singkat
 
 ```text
-src/
-├── app/                # route: (public), seeker, employer, login/register
-├── components/         # ui (shadcn), layout, shared
-├── features/           # auth, jobs, applications, applicants, seeker, employer
-├── domain/             # entity, status, aturan transisi
-├── repositories/       # kontrak + mock + supabase
-├── services/           # JobService, ApplicationService
-└── lib/                # auth, supabase, filters, format
-supabase/               # config, migrations, seed, tests
+frontend/
+├── src/
+│   ├── app/            # route: (public), seeker, employer, login/register
+│   ├── components/     # ui (shadcn), layout, shared
+│   ├── features/       # auth, jobs, applications, applicants, seeker, employer
+│   ├── domain/         # entity, status, aturan transisi (UI)
+│   ├── repositories/   # sementara di frontend; dipindah ke backend bertahap
+│   ├── services/       # sementara di frontend; dipindah ke backend bertahap
+│   └── lib/            # auth, supabase client, filters, format
+backend/
+└── supabase/           # config, migrations, seed, tests
 docs/                   # backlog, sprint, presentasi, evidence
 docs-blueprint/         # dokumen blueprint & panduan (prd, arsitektur, deployment)
 ```
+
+> Catatan: pemisahan kode backend (Express API) dilakukan bertahap pada task F-03/F-06. Setelah itu `frontend/` hanya berisi UI + auth client.
 
 ## Dokumentasi
 

@@ -1,0 +1,740 @@
+openapi: 3.0.3
+info:
+  title: JobTrack API
+  version: 0.1.0
+  description: |
+    REST API JobTrack untuk Job Seeker dan Employer.
+    Autentikasi memakai Supabase access token pada header
+    `Authorization: Bearer <token>`.
+servers:
+  - url: http://localhost:4000
+    description: Local development
+  - url: https://jobtrack-api.vercel.app
+    description: Production (ganti dengan URL Vercel aktual)
+tags:
+  - name: Health
+  - name: Auth
+  - name: Jobs
+  - name: Applications
+  - name: Profiles
+  - name: Dashboards
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: VALIDATION_ERROR
+            message:
+              type: string
+              example: Data yang dikirim tidak valid.
+            details: {}
+            requestId:
+              type: string
+
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+          example: 0.1.0
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [JOB_SEEKER, EMPLOYER]
+        fullName:
+          type: string
+          nullable: true
+        isAdmin:
+          type: boolean
+
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        companyName:
+          type: string
+        description:
+          type: string
+        qualifications:
+          type: string
+          nullable: true
+        location:
+          type: string
+        employmentType:
+          type: string
+          enum: [FULL_TIME, PART_TIME, CONTRACT, INTERNSHIP]
+        category:
+          type: string
+          nullable: true
+        salaryMin:
+          type: integer
+          nullable: true
+        salaryMax:
+          type: integer
+          nullable: true
+        status:
+          type: string
+          enum: [OPEN, CLOSED]
+        postedAt:
+          type: string
+          example: "2026-11-29"
+
+    JobInput:
+      type: object
+      required: [title, description, category, location, employmentType]
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 120
+        description:
+          type: string
+          minLength: 10
+          maxLength: 5000
+        qualifications:
+          type: string
+          maxLength: 3000
+        category:
+          type: string
+        location:
+          type: string
+        employmentType:
+          type: string
+          enum: [FULL_TIME, PART_TIME, CONTRACT, INTERNSHIP]
+        salaryMin:
+          type: integer
+          minimum: 0
+        salaryMax:
+          type: integer
+          minimum: 0
+
+    ApplicationSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        jobId:
+          type: string
+          format: uuid
+        jobTitle:
+          type: string
+        companyName:
+          type: string
+        status:
+          type: string
+          enum: [APPLIED, SCREENING, INTERVIEW, ACCEPTED, REJECTED]
+        appliedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Applicant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        jobId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        status:
+          type: string
+          enum: [APPLIED, SCREENING, INTERVIEW, ACCEPTED, REJECTED]
+        appliedAt:
+          type: string
+          format: date-time
+        coverLetter:
+          type: string
+          nullable: true
+
+    SeekerProfile:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+        headline:
+          type: string
+          nullable: true
+        bio:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        cvUrl:
+          type: string
+          nullable: true
+
+    Company:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        website:
+          type: string
+          nullable: true
+        logoUrl:
+          type: string
+          nullable: true
+
+    PipelineStage:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [APPLIED, SCREENING, INTERVIEW, ACCEPTED, REJECTED]
+        count:
+          type: integer
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check
+      responses:
+        "200":
+          description: API sehat
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: User aktif dari access token
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User + role + isAdmin
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/User"
+        "401":
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /jobs:
+    get:
+      tags: [Jobs]
+      summary: Daftar lowongan publik
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: location
+          schema:
+            type: string
+        - in: query
+          name: employmentType
+          schema:
+            type: string
+            enum: [FULL_TIME, PART_TIME, CONTRACT, INTERNSHIP]
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [OPEN, CLOSED]
+            default: OPEN
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 12
+      responses:
+        "200":
+          description: Daftar lowongan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Job"
+                  meta:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      total:
+                        type: integer
+                      totalPages:
+                        type: integer
+
+  /jobs/{id}:
+    get:
+      tags: [Jobs]
+      summary: Detail lowongan
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Detail lowongan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Job"
+        "404":
+          description: Lowongan tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /companies/by-name/{name}:
+    get:
+      tags: [Jobs]
+      summary: Cari company berdasarkan nama
+      parameters:
+        - in: path
+          name: name
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Company
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Company"
+        "404":
+          description: Company tidak ditemukan
+
+  /seeker/jobs/{id}/apply:
+    post:
+      tags: [Applications]
+      summary: Melamar lowongan (Job Seeker)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                coverLetter:
+                  type: string
+                  maxLength: 3000
+      responses:
+        "201":
+          description: Lamaran terkirim
+        "409":
+          description: Sudah pernah melamar
+        "401":
+          description: Belum login
+
+  /seeker/applications:
+    get:
+      tags: [Applications]
+      summary: Riwayat lamaran sendiri (Job Seeker)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [APPLIED, SCREENING, INTERVIEW, ACCEPTED, REJECTED]
+      responses:
+        "200":
+          description: Daftar lamaran
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ApplicationSummary"
+
+  /seeker/saved-jobs:
+    get:
+      tags: [Jobs]
+      summary: Lowongan tersimpan (Job Seeker)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Daftar lowongan tersimpan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Job"
+
+  /seeker/saved-jobs/{jobId}:
+    parameters:
+      - in: path
+        name: jobId
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Jobs]
+      summary: Cek status simpan lowongan
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Status simpan
+    post:
+      tags: [Jobs]
+      summary: Simpan lowongan
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Tersimpan
+    delete:
+      tags: [Jobs]
+      summary: Hapus simpanan
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Simpanan dihapus
+
+  /seeker/profile:
+    get:
+      tags: [Profiles]
+      summary: Profil Job Seeker
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Profil (bisa null)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      profile:
+                        $ref: "#/components/schemas/SeekerProfile"
+    put:
+      tags: [Profiles]
+      summary: Update profil Job Seeker
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SeekerProfile"
+      responses:
+        "200":
+          description: Profil tersimpan
+        "400":
+          description: Validasi gagal
+
+  /seeker/dashboard:
+    get:
+      tags: [Dashboards]
+      summary: Agregasi dashboard Job Seeker
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Profil, statistik, lamaran, saved jobs, rekomendasi
+
+  /employer/jobs:
+    get:
+      tags: [Jobs]
+      summary: Lowongan milik Employer
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Daftar lowongan
+    post:
+      tags: [Jobs]
+      summary: Buat lowongan
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobInput"
+      responses:
+        "201":
+          description: Lowongan dibuat
+        "400":
+          description: Validasi gagal
+
+  /employer/jobs/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Jobs]
+      summary: Detail lowongan milik Employer
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Detail lowongan
+        "404":
+          description: Tidak ditemukan
+    patch:
+      tags: [Jobs]
+      summary: Update lowongan
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobInput"
+      responses:
+        "200":
+          description: Lowongan diperbarui
+    delete:
+      tags: [Jobs]
+      summary: Hapus lowongan
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Lowongan dihapus
+
+  /employer/jobs/{id}/close:
+    post:
+      tags: [Jobs]
+      summary: Tutup lowongan
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Lowongan ditutup
+
+  /employer/jobs/{id}/applicants:
+    get:
+      tags: [Applications]
+      summary: Kandidat pada lowongan (Employer owner)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Daftar kandidat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Applicant"
+        "404":
+          description: Bukan pemilik lowongan
+
+  /employer/applications/{id}/status:
+    patch:
+      tags: [Applications]
+      summary: Ubah status kandidat
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [APPLIED, SCREENING, INTERVIEW, ACCEPTED, REJECTED]
+      responses:
+        "200":
+          description: Status diperbarui
+        "400":
+          description: Transisi tidak valid
+
+  /employer/profile:
+    get:
+      tags: [Profiles]
+      summary: Profil company Employer
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Company (bisa null)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      company:
+                        $ref: "#/components/schemas/Company"
+    put:
+      tags: [Profiles]
+      summary: Update profil company
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Company"
+      responses:
+        "200":
+          description: Company tersimpan
+
+  /employer/dashboard:
+    get:
+      tags: [Dashboards]
+      summary: Agregasi dashboard Employer
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Company, jobs, KPI, pipeline, recent applicants, interview candidates

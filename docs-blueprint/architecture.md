@@ -1,5 +1,8 @@
 # Architecture — JobTrack
 
+> **Update UAS:** struktur aktual adalah monorepo `frontend/` (Next.js) + `backend/` (Express API + Supabase).
+> Lihat `tasks.md` §3.5 dan `docs/uas/api-contract.md`. Dokumen di bawah menjelaskan arsitektur UTS.
+
 ## 1. Target Architecture
 
 ```text

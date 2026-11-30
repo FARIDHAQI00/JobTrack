@@ -1,0 +1,21 @@
+import type {
+  NextFunction,
+  Request,
+  RequestHandler,
+  Response,
+} from "express";
+
+type AsyncRouteHandler = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => Promise<unknown>;
+
+/**
+ * Membungkus handler async agar error otomatis diteruskan ke error handler.
+ */
+export function asyncHandler(handler: AsyncRouteHandler): RequestHandler {
+  return (req, res, next) => {
+    Promise.resolve(handler(req, res, next)).catch(next);
+  };
+}
