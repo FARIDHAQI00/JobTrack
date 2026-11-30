@@ -35,8 +35,10 @@ export default async function EmployerDashboardPage() {
     redirect("/login");
   }
 
-  const company = await getCompanyRepository().getByUserId(user.id);
-  const jobs = await getJobService().listJobsForEmployer(user.id);
+  const [company, jobs] = await Promise.all([
+    getCompanyRepository().getByUserId(user.id),
+    getJobService().listJobsForEmployer(user.id),
+  ]);
   const applicationService = getApplicationService();
 
   const applicantsByJob = await Promise.all(

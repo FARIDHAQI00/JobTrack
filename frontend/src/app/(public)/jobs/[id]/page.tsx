@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import {
   ArrowLeft,
   Briefcase,
@@ -29,11 +30,14 @@ interface JobDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+// Dedupe query job antara generateMetadata dan page dalam request yang sama.
+const getJobById = cache((id: string) => getJobRepository().findById(id));
+
 export async function generateMetadata({
   params,
 }: JobDetailPageProps): Promise<Metadata> {
   const { id } = await params;
-  const job = await getJobRepository().findById(id);
+  const job = await getJobById(id);
 
   if (!job) {
     return { title: "Lowongan tidak ditemukan" };
@@ -47,15 +51,17 @@ export async function generateMetadata({
 
 export default async function JobDetailPage({ params }: JobDetailPageProps) {
   const { id } = await params;
-  const job = await getJobRepository().findById(id);
+  const job = await getJobById(id);
 
   if (!job) {
     notFound();
   }
 
-  const user = await getSessionUser();
+  const [user, company] = await Promise.all([
+    getSessionUser(),
+    getCompanyRepository().findByName(job.companyName),
+  ]);
   const isSeeker = user?.role === "JOB_SEEKER";
-  const company = await getCompanyRepository().findByName(job.companyName);
 
   const [saved, myApplications] = isSeeker
     ? await Promise.all([

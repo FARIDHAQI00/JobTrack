@@ -30,11 +30,12 @@ export default async function SeekerDashboardPage() {
     redirect("/login");
   }
 
-  const applications = await getApplicationService().listMyApplications(
-    user.id
-  );
-  const savedJobs = await getSavedJobRepository().listBySeeker(user.id);
-  const profile = await getSeekerProfileRepository().getByUserId(user.id);
+  const [applications, savedJobs, profile, openJobs] = await Promise.all([
+    getApplicationService().listMyApplications(user.id),
+    getSavedJobRepository().listBySeeker(user.id),
+    getSeekerProfileRepository().getByUserId(user.id),
+    getJobRepository().findAll({ status: "OPEN" }),
+  ]);
   const completeness = seekerProfileCompleteness(profile);
 
   const interviewCount = applications.filter(
@@ -45,7 +46,6 @@ export default async function SeekerDashboardPage() {
   const appliedJobIds = new Set(
     applications.map((application) => application.jobId)
   );
-  const openJobs = await getJobRepository().findAll({ status: "OPEN" });
   const recommendedJobs = openJobs
     .filter((job) => !appliedJobIds.has(job.id))
     .slice(0, 3);

@@ -10,6 +10,7 @@ Folder ini berisi artefak teknis UAS:
 | `deployment.md` | Vercel frontend + backend, env, smoke test, rollback | F-15 |
 | `debugging-cases.md` | 1–3 kasus debugging dengan bukti log | S-03 |
 | `manual-setup.md` | Checklist manual Vercel + Supabase | F-15 |
+| `performance.md` | Baseline latency + optimasi region/query/index | F-15 |
 | `evidence/` | Screenshot bukti untuk PPT | F-16 / H-15 |
 | `../presentation/uas-slide-outline.md` | Materi teknis slide 4–6 + handoff | F-16 |
 
