@@ -76,6 +76,25 @@ Jika `SUPABASE_SERVICE_ROLE_KEY` belum diisi atau insert gagal, logger tetap men
 - `DELETE /admin/logs/cleanup?before=<ISO>`
 - Hanya email di `ADMIN_EMAILS`.
 
+## Cara membuka log
+
+1. **Supabase Dashboard → Table Editor → `app_logs`** — paling cepat untuk melihat row.
+2. **Backend endpoint:** `GET /admin/logs` dengan header `Authorization: Bearer <supabase_access_token>`. Email user harus ada di `ADMIN_EMAILS`.
+3. **Frontend `/admin/logs`** — halaman viewer (Hanif, H-12). Belum ada sampai H-12 selesai.
+4. **Vercel backend logs** — stdout JSON (Production → Logs).
+5. **Terminal lokal** — JSON logger saat `npm run dev`.
+
+Contoh cek cepat:
+
+```bash
+cd backend
+npm run check:supabase
+```
+
+## Jika migration error `42P07: relation "app_logs" already exists`
+
+Tabel sudah ada — **jangan jalankan ulang** migration. Cek akses dengan `npm run check:supabase`; kalau `app_logs rows` muncul, tabel siap.
+
 ## Bukti untuk PPT
 
 1. Screenshot `/admin/logs` berisi beberapa row.
