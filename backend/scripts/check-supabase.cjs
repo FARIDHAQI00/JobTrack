@@ -29,10 +29,14 @@ const supabase = createClient(url, key, {
 (async () => {
   const logs = await supabase
     .from("app_logs")
-    .select("*", { count: "exact", head: true });
+    .select("id", { count: "exact" })
+    .limit(1);
 
   if (logs.error) {
     console.error("[check] Gagal akses app_logs:", logs.error.message);
+    console.error(
+      "[check] Jika tabel belum ada, jalankan migration 20261129120000_uas_app_logs.sql (SQL Editor atau `supabase db push`)."
+    );
     console.error(
       "[check] Jika error menyebut JWT/API key, coba legacy service_role dari 'View legacy API keys'."
     );
@@ -41,7 +45,8 @@ const supabase = createClient(url, key, {
 
   const profiles = await supabase
     .from("profiles")
-    .select("*", { count: "exact", head: true });
+    .select("id", { count: "exact" })
+    .limit(1);
 
   if (profiles.error) {
     console.error("[check] Gagal akses profiles:", profiles.error.message);
