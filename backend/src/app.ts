@@ -2,9 +2,8 @@ import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
-import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env";
-import { openApiDocument } from "./lib/openapi";
+import { getOpenApiDocument } from "./lib/openapi";
 import {
   errorHandler,
   notFoundHandler,
@@ -79,9 +78,27 @@ app.use("/admin/logs", adminLogsRoutes);
 registerFeatureRoutes(app);
 
 app.get("/openapi.json", (_req, res) => {
-  res.status(200).json(openApiDocument);
+  res.status(200).json(getOpenApiDocument());
 });
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(openApiDocument));
+
+app.get("/docs", (_req, res) => {
+  res.type("html").send(`<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobTrack API — Swagger UI</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+      window.SwaggerUIBundle({ url: "/openapi.json", dom_id: "#swagger-ui" });
+    </script>
+  </body>
+</html>`);
+});
 
 app.use(notFoundHandler);
 app.use(errorHandler);
