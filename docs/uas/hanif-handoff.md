@@ -2,7 +2,7 @@
 
 Baseline: branch `main`, commit `0f91041`. Perubahan disiapkan secara lokal; belum di-push, deploy, atau menjalankan migration pada production.
 
-> **Update 1 Desember 2026:** frontend dan backend sudah live di Vercel, CI hijau (run `46594824468`), migration notifications/CV/app_logs dan RLS nama pelamar sudah dijalankan, serta alur CV dan notifikasi sudah teruji di production. Sisa: set `ADMIN_EMAILS` di Vercel backend, screenshot dashboard Vercel terbaru, lalu finalisasi deck. Arahan revisi PPT ada di `docs/presentation/ppt.md`.
+> **Update 1 Desember 2026:** frontend dan backend sudah live di Vercel, CI hijau (run `46604512237`), migration notifications/CV/app_logs dan RLS nama pelamar sudah dijalankan, serta alur CV dan notifikasi sudah teruji di production. Sisa: set `ADMIN_EMAILS` di Vercel backend, screenshot dashboard Vercel terbaru, lalu finalisasi deck. Arahan revisi PPT ada di `docs/presentation/ppt.md`; hasil audit demo ada di `docs/uas/demo-readiness.md`.
 
 | Task | Status | Catatan |
 |---|---|---|

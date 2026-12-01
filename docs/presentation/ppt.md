@@ -292,7 +292,7 @@ Bukti pendukung: `review/prod-jobs.png` (setelah fix), `review/prod-api-docs.png
 **Speaker notes (jangan di slide):**
 
 - Akun demo: `seeker@demo.jobtrack` / `employer@demo.jobtrack`, password `demo1234`.
-- Untuk demo CV, gunakan lamaran di lowongan **Backend Developer** (`fcdad70d-868d-4dc3-a7f4-ca4c7943b80c`). Jangan memakai lamaran seed `55555555-…` karena UUID seed tidak lolos validasi RFC di endpoint CV.
+- Semua lamaran seed dan aplikasi baru sudah bisa dibuka CV-nya; validasi GUID sudah diperbaiki.
 - Nama kandidat tampil **Rani Puspita** (migrasi RLS sudah dijalankan), bukan “Pelamar”.
 
 ---
