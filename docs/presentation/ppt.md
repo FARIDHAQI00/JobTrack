@@ -36,7 +36,7 @@ Kasus debugging tetap dimasukkan ke **slide 6 (Logging)**, bukan slide terpisah.
 | Upload CV | Berhasil upload → signed URL → employer download | `review/prod-cv-section.png`, `review/prod-applicant-detail-cv.png` |
 | Notifikasi | Aktif, badge dan daftar notifikasi tampil | `review/prod-notifications-seeker.png` |
 | RLS nama pelamar | Aktif — employer melihat nama kandidat | `review/prod-employer-applicants-backend.png` |
-| Logging | `app_logs` terisi 500+ baris; viewer berjalan | `review/admin-logs-viewer.png`, `review/admin-log-detail.png` |
+| Logging | `app_logs` production terisi; viewer production berjalan | `review/prod-admin-logs-current.png`, `review/admin-log-detail.png` |
 
 **URL production:**
 
@@ -54,7 +54,6 @@ Kasus debugging tetap dimasukkan ke **slide 6 (Logging)**, bukan slide terpisah.
 | File | Alasan |
 |---|---|
 | `review/slide-1.png` … `slide-7.png` | Render deck lama; bukan sumber editan. |
-| `review/prod-admin-logs-404.png` | Masih menampilkan halaman 404 karena `ADMIN_EMAILS` production belum diset. |
 | `review/prod-employer-applicants-frontend.png` | Versi lama; nama kandidat masih “Pelamar”. Pakai versi Backend Developer yang sudah diperbarui. |
 
 Catatan: `review/prod-employer-applicants-backend.png` dan `review/prod-applicant-detail-cv.png` sudah diambil ulang setelah migrasi RLS. Nama kandidat sekarang tampil **Rani Puspita**.
@@ -77,7 +76,7 @@ Catatan: `review/prod-employer-applicants-backend.png` dan `review/prod-applican
 | 5 | `review/vercel-deployment-backend-current.png` | “Vercel backend: production deployment Ready; API live di job-track-be.vercel.app.” |
 | 5 | `review/prod-api-health.png` | “API production merespons 200 dengan JSON health check.” |
 | 5 | `review/prod-api-docs.png` | “Swagger UI production.” |
-| 6 | `review/admin-logs-viewer.png` | “Admin log viewer: 540 log dari tabel app_logs production.” |
+| 6 | `review/prod-admin-logs-current.png` | “Admin log viewer production: 176 log, filter level/event/tanggal, statistik durasi.” |
 | 6 | `review/admin-log-detail.png` | “Detail log: request ID, status, durasi, dan metadata JSON.” |
 | 6 | `review/supabase-app-logs.png` | “Tabel app_logs di Supabase berisi log API dan perubahan status lamaran.” |
 | 7 (Demo, poin 8) | `review/prod-jobs.png` | “Daftar lowongan di production — siap didemokan.” |
@@ -245,7 +244,7 @@ Catatan untuk backend: preview di dashboard menampilkan 404 di `/` karena API ti
 
 **Ganti isi kanan/bawah dengan screenshot:**
 
-1. `review/admin-logs-viewer.png` — 540 log, filter level/event/tanggal, statistik durasi.
+1. `review/prod-admin-logs-current.png` — log viewer production, 176 log, filter level/event/tanggal, statistik durasi.
 2. `review/admin-log-detail.png` — detail JSON dengan `request_id`, `status_code`, `duration_ms`, `metadata`.
 3. `review/supabase-app-logs.png` — tabel `app_logs` di Supabase, termasuk event `application.status_changed`.
 
@@ -254,7 +253,7 @@ Catatan untuk backend: preview di dashboard menampilkan 404 di `/` karena API ti
 > Custom logger menulis JSON ke stdout Vercel dan ke tabel `app_logs`. Setiap response membawa `requestId` sehingga error bisa dilacak sampai detail metadata.
 
 **Hapus:** “Bukti produksi log viewer menunggu pengujian akun admin.”
-**Ganti:** “Log viewer menampilkan 540 baris log dari `app_logs` production.”
+**Ganti:** “Log viewer production menampilkan ratusan baris log dari `app_logs`.”
 
 **Tambahkan 1–3 contoh kasus debugging di slide ini** (wajib menurut instruksi). Gunakan tabel ringkas 3 baris:
 
@@ -342,19 +341,9 @@ Kalau dijalankan ulang, ambil ulang:
 
 Nama kandidat harus tampil **Rani Puspita**, bukan “Pelamar”.
 
-### 2. Set `ADMIN_EMAILS` di Vercel backend
+### 2. Admin log viewer production — sudah aktif
 
-Di Vercel project backend → Settings → Environment Variables, set:
-
-```text
-ADMIN_EMAILS=faridcontact16@gmail.com,employer@demo.jobtrack
-```
-
-Redeploy backend. Setelah itu:
-
-- Buka `https://job-track-ivory-omega.vercel.app/admin/logs` sebagai employer demo.
-- Ambil screenshot production dan simpan sebagai `review/prod-admin-logs-current.png`.
-- Ganti `admin-logs-viewer.png` dengan screenshot production ini kalau sudah tersedia.
+`/admin/logs` production sudah berjalan dan menampilkan log dari `app_logs`. Screenshot terbaru: `review/prod-admin-logs-current.png` (176 log, 0 error, rata-rata 93 ms).
 
 ### 3. Screenshot dashboard Vercel — sudah tersedia
 
@@ -381,7 +370,7 @@ Gunakan file berikut:
 - [ ] Slide 3: ganti dashboard lokal → `prod-seeker-dashboard.png`; tambah CV + notifikasi + employer CV.
 - [ ] Slide 4: ganti pipeline PR #9 → `ci-latest.png`; tambah YAML; update caption run `46594824468`.
 - [ ] Slide 5: tambah URL backend + `vercel-deployment-frontend-current.png` + `vercel-deployment-backend-current.png`.
-- [ ] Slide 6: tambah `admin-logs-viewer.png`, `admin-log-detail.png`, `supabase-app-logs.png`, dan 3 kasus debugging.
+- [ ] Slide 6: tambah `prod-admin-logs-current.png`, `admin-log-detail.png`, `supabase-app-logs.png`, dan 3 kasus debugging.
 - [ ] Slide 7 (demo): screenshot `prod-jobs.png`, hapus “demo lokal”.
 - [ ] Footer tetap `0X / 07`; tidak ada slide “Kendala & Solusi”.
 - [ ] Export PDF/Canva dan cek link.

@@ -5,7 +5,7 @@ Target: frontend `https://job-track-ivory-omega.vercel.app`, API `https://job-tr
 
 ## Status
 
-**Siap demo.** Semua alur utama job seeker, employer, CV, notifikasi, dan logging berjalan di production. Satu item tersisa hanya konfigurasi admin log viewer.
+**Siap demo.** Semua alur utama job seeker, employer, CV, notifikasi, dan logging berjalan di production, termasuk admin log viewer. Tidak ada item konfigurasi yang tersisa; tinggal revisi PPT oleh Hanif.
 
 | Area | Hasil |
 |---|---|
@@ -48,19 +48,12 @@ Target: frontend `https://job-track-ivory-omega.vercel.app`, API `https://job-tr
 - `/docs` dan `/openapi.json` 200 (25 path)
 - CORS origin frontend diizinkan
 - CI/CD hijau
-- `app_logs` terisi; admin log viewer menampilkan 500+ baris
+- `app_logs` terisi; admin log viewer production menampilkan 176 baris
+- `/admin/logs` production mengembalikan 200 dan menampilkan filter, statistik, request ID, dan detail JSON
 
-## Sisa satu item
+## Admin log viewer production
 
-`/admin/logs` production masih 404 karena `ADMIN_EMAILS` di Vercel backend belum memuat akun demo.
-
-Set di Vercel backend:
-
-```text
-ADMIN_EMAILS=faridcontact16@gmail.com,employer@demo.jobtrack
-```
-
-Redeploy backend, lalu buka `/admin/logs` sebagai `employer@demo.jobtrack`. Setelah itu ambil screenshot production dan ganti `review/admin-logs-viewer.png` jika diinginkan.
+Sudah aktif dan diverifikasi. Screenshot bukti: `docs/presentation/review/prod-admin-logs-current.png`.
 
 ## Catatan demo
 

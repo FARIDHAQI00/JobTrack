@@ -2,7 +2,7 @@
 
 Baseline: branch `main`, commit `0f91041`. Perubahan disiapkan secara lokal; belum di-push, deploy, atau menjalankan migration pada production.
 
-> **Update 1 Desember 2026:** frontend dan backend sudah live di Vercel, CI hijau (run `46604512237`), migration notifications/CV/app_logs dan RLS nama pelamar sudah dijalankan, serta alur CV dan notifikasi sudah teruji di production. Sisa: set `ADMIN_EMAILS` di Vercel backend, screenshot dashboard Vercel terbaru, lalu finalisasi deck. Arahan revisi PPT ada di `docs/presentation/ppt.md`; hasil audit demo ada di `docs/uas/demo-readiness.md`.
+> **Update 1 Desember 2026:** frontend dan backend sudah live di Vercel, CI hijau (run `46604512237`), migration notifications/CV/app_logs dan RLS nama pelamar sudah dijalankan, alur CV/notifikasi teruji, dan `/admin/logs` production sudah aktif. Sisa: revisi deck oleh Hanif. Arahan revisi PPT ada di `docs/presentation/ppt.md`; hasil audit demo ada di `docs/uas/demo-readiness.md`.
 
 | Task | Status | Catatan |
 |---|---|---|
@@ -12,7 +12,7 @@ Baseline: branch `main`, commit `0f91041`. Perubahan disiapkan secara lokal; bel
 | H-04–H-06 | Integrasi lokal | Mode Supabase memakai REST endpoints; dashboard memakai endpoint agregasi. |
 | H-07 | Integrasi lokal | Mutasi apply, save, profil, CRUD job dan status kandidat memakai browser API pada Supabase mode; server action hanya fallback demo. |
 | H-08–H-11 | Production teruji | Migration, route, storage CV, trigger notifikasi, UI, OpenAPI, dan smoke test production. CV upload → signed URL → employer download berhasil. |
-| H-12 | Sebagian | Log viewer admin, filter, pagination, detail JSON dan KPI halaman berjalan dengan data `app_logs` production. `/admin/logs` production menunggu `ADMIN_EMAILS` di Vercel backend. |
+| H-12 | Production verified | Log viewer admin, filter, pagination, detail JSON dan KPI halaman berjalan di `/admin/logs` production dengan data `app_logs`. |
 | H-13 | Sebagian | Lint, typecheck, unit test, build dan audit halaman publik demo pada 375/768/1440px. |
 | H-14 | Sebagian | Lima implementasi repository Supabase lama dihapus; demo dan test lama dipertahankan hingga integrasi cloud lolos. |
 | H-15 | Production live | Frontend dan backend Vercel aktif; `/health`, `/jobs`, `/docs`, login, dashboard, CV, notifikasi, dan `app_logs` sudah diverifikasi 1 Desember 2026. |
@@ -31,4 +31,4 @@ Baseline: branch `main`, commit `0f91041`. Perubahan disiapkan secara lokal; bel
 2. ✅ `NEXT_PUBLIC_API_URL` frontend mengarah ke `https://job-track-be.vercel.app`; API dapat diakses dari frontend.
 3. ✅ Backend dan frontend sudah deploy di Vercel; CI hijau.
 4. ✅ Smoke test production: upload CV, signed URL, employer lihat CV, notifikasi apply/status, dan `app_logs` berhasil. Log viewer berjalan dengan data production.
-5. ⏳ Sisa: set `ADMIN_EMAILS` di Vercel backend, ambil screenshot dashboard Vercel terbaru, lalu finalisasi PPT/PDF. Jangan menyimpan secret atau token di bukti.
+5. ⏳ Sisa: finalisasi PPT/PDF oleh Hanif mengikuti `docs/presentation/ppt.md`. Jangan menyimpan secret atau token di bukti.
