@@ -18,6 +18,8 @@ tags:
   - name: Applications
   - name: Profiles
   - name: Dashboards
+  - name: CV
+  - name: Notifications
 
 components:
   securitySchemes:
@@ -738,3 +740,101 @@ paths:
       responses:
         "200":
           description: Company, jobs, KPI, pipeline, recent applicants, interview candidates
+
+  /seeker/profile/cv/upload-url:
+    post:
+      tags: [CV]
+      summary: Siapkan signed upload URL untuk CV PDF (maksimum 5MB)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, contentType, size]
+              properties:
+                fileName: { type: string, example: CV.pdf }
+                contentType: { type: string, enum: [application/pdf] }
+                size: { type: integer, minimum: 1, maximum: 5242880 }
+      responses:
+        "200": { description: Path dan token signed upload }
+        "400": { description: File atau profil tidak valid }
+        "401": { description: Autentikasi diperlukan }
+  /seeker/profile/cv:
+    get:
+      tags: [CV]
+      summary: Metadata CV dan signed download URL (60 detik)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Metadata CV atau null }
+    put:
+      tags: [CV]
+      summary: Simpan CV setelah upload berhasil
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path, fileName, contentType, size]
+              properties:
+                path: { type: string }
+                fileName: { type: string }
+                contentType: { type: string, enum: [application/pdf] }
+                size: { type: integer, minimum: 1, maximum: 5242880 }
+      responses:
+        "200": { description: CV disimpan }
+        "400": { description: File tidak valid }
+        "403": { description: Path bukan milik user }
+    delete:
+      tags: [CV]
+      summary: Hapus CV milik user
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: CV dihapus }
+  /employer/applications/{id}/cv:
+    get:
+      tags: [CV]
+      summary: Signed download URL CV untuk kandidat pada lowongan milik employer
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: Signed URL (60 detik) }
+        "404": { description: Lamaran atau CV tidak ditemukan }
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: Daftar notifikasi user aktif
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        "200": { description: Notifikasi terbaru beserta pagination }
+  /notifications/unread-count:
+    get:
+      tags: [Notifications]
+      summary: Jumlah notifikasi belum dibaca
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Jumlah notifikasi }
+  /notifications/{id}/read:
+    patch:
+      tags: [Notifications]
+      summary: Tandai notifikasi sendiri sudah dibaca
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: Notifikasi diperbarui }
+        "404": { description: Notifikasi tidak ditemukan }
+  /notifications/read-all:
+    patch:
+      tags: [Notifications]
+      summary: Tandai semua notifikasi sendiri sudah dibaca
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Notifikasi diperbarui }
