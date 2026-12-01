@@ -57,6 +57,24 @@ Catatan: “instan” 0 ms tidak realistis karena network + cold start. Target <
 ## Kesimpulan
 
 - Public FE **normal**: route 200, redirect auth benar, tidak ada link rusak.
-- Yang belum sinkron adalah **integrasi FE → REST API** dan **UI `/admin/logs`** — keduanya task Hanif.
-- Backend Vercel perlu **dimatikan proteksinya** agar API bisa diakses.
-- Setelah seed cloud, demo account dan data akan lengkap.
+- Integrasi FE → REST API sudah ada (Hanif).
+- Backend production sudah publik dan `/health`/`/jobs` jalan.
+- Yang tersisa: migration DB, seed demo, `ADMIN_EMAILS`, dan smoke test alur login/CV/notifikasi.
+
+## Update 1 Desember 2026 — production
+
+- `NEXT_PUBLIC_API_URL` frontend sudah diarahkan ke `https://job-track-be.vercel.app`.
+- Backend `/health` = 200 JSON, `/jobs` = 200, `/docs` = 200, OpenAPI 25 path.
+- CORS preflight sekarang mengembalikan `Access-Control-Allow-Origin: https://job-track-ivory-omega.vercel.app`.
+- Frontend production:
+  - `/` = 200 (data tampil)
+  - `/jobs` = 200 (data tampil)
+  - `/jobs/:id` = 200
+  - `/login` = 200
+  - `/admin/logs` = 200 (redirect ke login jika belum auth)
+- Masih pending:
+  - migration `notifications` + `cv_storage` + index performa,
+  - seed demo account/data,
+  - `ADMIN_EMAILS` di Vercel backend untuk akun admin,
+  - smoke test login/apply/CV/notifikasi/admin logs.
+
