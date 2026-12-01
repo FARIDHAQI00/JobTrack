@@ -1,12 +1,20 @@
 import { Router } from "express";
 import { asyncHandler } from "../lib/async-handler";
-import { getParam } from "../lib/params";
+import { AppError } from "../lib/errors";
+import { getParam, isGuid } from "../lib/params";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { attachServices } from "../middleware/services";
 
 const router = Router();
 
 router.use(requireAuth, attachServices, requireRole("JOB_SEEKER"));
+router.param("jobId", (_req, _res, next, id) => {
+  if (!isGuid(id)) {
+    next(AppError.notFound("Lowongan tidak ditemukan."));
+    return;
+  }
+  next();
+});
 
 router.get(
   "/",

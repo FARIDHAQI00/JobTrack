@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { AppError } from "../lib/errors";
 import { asyncHandler } from "../lib/async-handler";
-import { getParam } from "../lib/params";
+import { getParam, isGuid } from "../lib/params";
 import { createServices } from "../repositories";
 import { jobQuerySchema, type JobQuery } from "../schemas/job.schema";
 import { validate } from "../middleware/validate";
@@ -41,8 +41,12 @@ router.get(
 router.get(
   "/:id",
   asyncHandler(async (req, res) => {
+    const id = getParam(req, "id");
+    if (!isGuid(id)) {
+      throw AppError.notFound("Lowongan tidak ditemukan.");
+    }
     const services = createServices();
-    const job = await services.jobs.findById(getParam(req, "id"));
+    const job = await services.jobs.findById(id);
     if (!job) {
       throw AppError.notFound("Lowongan tidak ditemukan.");
     }

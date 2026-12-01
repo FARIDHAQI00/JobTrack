@@ -72,7 +72,7 @@ cvRouter.delete("/seeker/profile/cv", requireAuth, requireRole("JOB_SEEKER"), as
 cvRouter.get("/employer/applications/:id/cv", requireAuth, requireRole("EMPLOYER"), asyncHandler(async (req, res) => {
   const db = createUserClient(req.accessToken!);
   const id = getParam(req, "id");
-  if (!z.uuid().safeParse(id).success) throw AppError.notFound();
+  if (!z.guid().safeParse(id).success) throw AppError.notFound();
   const { data: application, error } = await db.from("applications").select("seeker_id, jobs!inner(companies!inner(user_id))").eq("id", id).eq("jobs.companies.user_id", req.user!.id).maybeSingle();
   if (error) throw AppError.internal("Gagal memuat lamaran.");
   if (!application) throw AppError.notFound("Lamaran tidak ditemukan.");

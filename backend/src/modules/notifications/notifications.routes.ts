@@ -33,7 +33,7 @@ notificationsRouter.patch("/read-all", asyncHandler(async (req, res) => {
 
 notificationsRouter.patch("/:id/read", asyncHandler(async (req, res) => {
   const id = getParam(req, "id");
-  if (!z.uuid().safeParse(id).success) throw AppError.badRequest("ID notifikasi tidak valid.");
+  if (!z.guid().safeParse(id).success) throw AppError.badRequest("ID notifikasi tidak valid.");
   const { data, error } = await createUserClient(req.accessToken!).from("notifications").update({ read_at: new Date().toISOString() }).eq("id", id).eq("user_id", req.user!.id).select("id").maybeSingle();
   if (error) throw AppError.internal("Gagal memperbarui notifikasi.");
   if (!data) throw AppError.notFound("Notifikasi tidak ditemukan.");

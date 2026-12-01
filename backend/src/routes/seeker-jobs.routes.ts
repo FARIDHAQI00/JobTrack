@@ -2,7 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../lib/async-handler";
 import { AppError } from "../lib/errors";
 import { logger } from "../lib/logger";
-import { getParam } from "../lib/params";
+import { getParam, isGuid } from "../lib/params";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { attachServices } from "../middleware/services";
 import { validate } from "../middleware/validate";
@@ -11,6 +11,13 @@ import { applySchema, type ApplyBody } from "../schemas/application.schema";
 const router = Router();
 
 router.use(requireAuth, attachServices, requireRole("JOB_SEEKER"));
+router.param("id", (_req, _res, next, id) => {
+  if (!isGuid(id)) {
+    next(AppError.notFound("Lowongan tidak ditemukan."));
+    return;
+  }
+  next();
+});
 
 router.post(
   "/:id/apply",

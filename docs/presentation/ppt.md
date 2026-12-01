@@ -19,9 +19,9 @@ Yang wajib diganti:
 4. **Slide 4** masih memakai pipeline lama PR #9 dan belum ada cuplikan YAML.
 5. **Slide 5** belum ada URL backend dan screenshot deploy terbaru.
 6. **Slide 6** belum ada screenshot log dan kasus debugging-nya masih generik.
-7. **Slide 7** masih berjudul demo, padahal instruksi meminta demo di poin 8.
+7. **Slide 7** adalah demo. Pertahankan sebagai slide terakhir; **jangan menambah slide “Kendala & Solusi”**. Struktur tugas hanya 1–6 lalu Demo Aplikasi (disebut poin 8 di instruksi).
 
-Rekomendasi: tambah satu slide **“Kendala & Solusi”** sebagai slide 7, lalu jadikan demo sebagai **slide 8**. Ini sekaligus memberi tempat untuk 3 kasus debugging nyata.
+Kasus debugging tetap dimasukkan ke **slide 6 (Logging)**, bukan slide terpisah.
 
 ---
 
@@ -55,7 +55,6 @@ Rekomendasi: tambah satu slide **“Kendala & Solusi”** sebagai slide 7, lalu 
 |---|---|
 | `review/slide-1.png` … `slide-7.png` | Render deck lama; bukan sumber editan. |
 | `review/prod-admin-logs-404.png` | Masih menampilkan halaman 404 karena `ADMIN_EMAILS` production belum diset. |
-| `review/vercel-deployment-lama-87accf9.png` | Screenshot Vercel lama (commit `87accf9`) dan halaman masih error. |
 | `review/prod-employer-applicants-frontend.png` | Versi lama; nama kandidat masih “Pelamar”. Pakai versi Backend Developer yang sudah diperbarui. |
 
 Catatan: `review/prod-employer-applicants-backend.png` dan `review/prod-applicant-detail-cv.png` sudah diambil ulang setelah migrasi RLS. Nama kandidat sekarang tampil **Rani Puspita**.
@@ -74,15 +73,14 @@ Catatan: `review/prod-employer-applicants-backend.png` dan `review/prod-applican
 | 3 | `review/prod-applicant-detail-cv.png` | “Employer membuka detail kandidat dan tombol Lihat CV.” |
 | 4 | `review/ci-latest.png` | “GitHub Actions run 46594824468 — frontend, backend, Supabase, deploy hook hijau.” |
 | 4 | `review/ci-workflow.png` | “File `.github/workflows/ci.yml` yang menjalankan lint, typecheck, test, build.” |
+| 5 | `review/vercel-deployment-frontend-current.png` | “Vercel frontend: production deployment Ready.” |
+| 5 | `review/vercel-deployment-backend-current.png` | “Vercel backend: production deployment Ready; API live di job-track-be.vercel.app.” |
 | 5 | `review/prod-api-health.png` | “API production merespons 200 dengan JSON health check.” |
 | 5 | `review/prod-api-docs.png` | “Swagger UI production.” |
 | 6 | `review/admin-logs-viewer.png` | “Admin log viewer: 540 log dari tabel app_logs production.” |
 | 6 | `review/admin-log-detail.png` | “Detail log: request ID, status, durasi, dan metadata JSON.” |
 | 6 | `review/supabase-app-logs.png` | “Tabel app_logs di Supabase berisi log API dan perubahan status lamaran.” |
-| 7 (baru) | `review/vercel-fetch-error.png` | “Runtime log Vercel saat frontend production gagal memanggil API.” |
-| 7 (baru) | `review/prod-api-docs.png` | “Setelah perbaikan OpenAPI, /docs kembali 200.” |
-| 7 (baru) | `review/prod-api-health.png` | “Setelah perbaikan CORS, health check 200 dari origin frontend.” |
-| 8 | `review/prod-jobs.png` | “Daftar lowongan di production — siap didemokan.” |
+| 7 (Demo, poin 8) | `review/prod-jobs.png` | “Daftar lowongan di production — siap didemokan.” |
 
 ---
 
@@ -198,7 +196,7 @@ jobs:
 > Run `46594824468` · commit `ac23012` · frontend + backend + Supabase + deploy hook hijau · 1m 48s.
 
 **Hapus:** “47 tes frontend + 33 tes backend lulus pada verifikasi lokal terbaru.”
-**Ganti:** “47 tes frontend dan 33 tes backend lulus; seluruh job CI hijau.”
+**Ganti:** “47 tes frontend dan 35 tes backend lulus; seluruh job CI hijau.”
 
 ---
 
@@ -219,11 +217,12 @@ jobs:
 
 > Frontend dan backend berjalan sebagai dua project Vercel terpisah, region `sin1`; database, auth, storage, dan RLS di Supabase.
 
-**Screenshot deploy:** minta Farid capture dashboard Vercel terbaru (kedua project, status **Ready**, production). Simpan sebagai:
+**Screenshot deploy:** sudah tersedia, gunakan keduanya:
 
-- `review/vercel-deployment-current.png`
+- `review/vercel-deployment-frontend-current.png` — project frontend, status **Ready**, production, commit `76752f3`, domain `job-track-ivory-omega.vercel.app`.
+- `review/vercel-deployment-backend-current.png` — project backend, status **Ready**, production, domain `job-track-be.vercel.app`.
 
-Kalau dashboard tidak bisa diakses tepat sebelum submit, minimal gunakan `prod-api-health.png` + `prod-api-docs.png` sebagai bukti live. Tapi screenshot dashboard Vercel tetap yang diminta instruksi.
+Catatan untuk backend: preview di dashboard menampilkan 404 di `/` karena API tidak punya route root. Itu normal; bukti yang dipakai adalah `/health` dan `/docs` (`review/prod-api-health.png`, `review/prod-api-docs.png`).
 
 **Tambahkan baris env frontend:**
 
@@ -257,40 +256,19 @@ Kalau dashboard tidak bisa diakses tepat sebelum submit, minimal gunakan `prod-a
 **Hapus:** “Bukti produksi log viewer menunggu pengujian akun admin.”
 **Ganti:** “Log viewer menampilkan 540 baris log dari `app_logs` production.”
 
-**Pindahkan 3 kasus debugging ke slide 7** (lihat di bawah). Slide 6 cukup menjelaskan arsitektur dan bukti log.
+**Tambahkan 1–3 contoh kasus debugging di slide ini** (wajib menurut instruksi). Gunakan tabel ringkas 3 baris:
+
+| Kasus | Akar masalah | Perbaikan |
+|---|---|---|
+| `TypeError: fetch failed` di production | `NEXT_PUBLIC_API_URL` belum diset saat build, bundle memanggil `localhost:4000` | Set env Vercel frontend ke `https://job-track-be.vercel.app`, redeploy |
+| `/docs` dan OpenAPI error setelah deploy | `openapi.yaml` tidak ikut ter-bundle di serverless function | Prebuild copy OpenAPI + startup tahan gagal (`c6c1f6b`, `51a712f`) |
+| CORS menolak origin frontend | Origin `job-track-ivory-omega.vercel.app` belum ada di allowlist | Tambah origin production di konfigurasi CORS (`097e04c`) |
+
+Bukti pendukung: `review/prod-jobs.png` (setelah fix), `review/prod-api-docs.png` (Swagger 200, 25 path), dan `review/prod-api-health.png` (health 200 + header CORS).
 
 ---
 
-### Slide 7 (baru) — Kendala dan Solusi
-
-Tambah satu slide sebelum demo. Isi 3 kartu:
-
-**1. Frontend production `TypeError: fetch failed`**
-
-- Gejala: halaman `/`, `/jobs`, dan detail gagal; runtime log Vercel merah.
-- Akar masalah: `NEXT_PUBLIC_API_URL` belum diset saat build, sehingga bundle memanggil `localhost:4000`.
-- Perbaikan: set env di Vercel frontend ke `https://job-track-be.vercel.app`, lalu redeploy.
-- Bukti: `review/vercel-fetch-error.png` → `review/prod-jobs.png`.
-
-**2. Backend Vercel gagal startup / `/docs` error**
-
-- Gejala: function backend tidak siap; Swagger/OpenAPI tidak terbaca.
-- Akar masalah: `openapi.yaml` tidak ikut ter-bundle di serverless function.
-- Perbaikan: prebuild copy OpenAPI + startup tahan gagal (commit `c6c1f6b`, `51a712f`).
-- Bukti: `review/prod-api-docs.png` — Swagger 200, 25 path.
-
-**3. CORS menolak origin frontend production**
-
-- Gejala: request dari frontend diblokir browser.
-- Akar masalah: origin `job-track-ivory-omega.vercel.app` belum ada di allowlist.
-- Perbaikan: tambah origin production di konfigurasi CORS (commit `097e04c`).
-- Bukti: `review/prod-api-health.png` + header `Access-Control-Allow-Origin: https://job-track-ivory-omega.vercel.app`.
-
-Setiap kartu formatnya: **Gejala → Akar masalah → Perbaikan → Bukti**.
-
----
-
-### Slide 8 — Demo Aplikasi
+### Slide 7 — Demo Aplikasi (poin 8 di instruksi)
 
 **Yang salah sekarang:**
 
@@ -309,7 +287,7 @@ Setiap kartu formatnya: **Gejala → Akar masalah → Perbaikan → Bukti**.
 
 1. **Job Seeker (Hanif):** login → cari/filter lowongan → detail → apply → notifikasi → upload CV.
 2. **Employer (Farid/Hanif):** login → dashboard → lowongan **Backend Developer** → detail kandidat → **Lihat CV kandidat** → ubah status.
-3. **DevOps (Farid):** GitHub Actions run → Vercel → `/admin/logs` → 3 kasus debugging di slide 7.
+3. **DevOps (Farid):** GitHub Actions run → Vercel → `/admin/logs` → 3 kasus debugging di slide 6.
 
 **Speaker notes (jangan di slide):**
 
@@ -321,16 +299,12 @@ Setiap kartu formatnya: **Gejala → Akar masalah → Perbaikan → Bukti**.
 
 ## Penomoran dan footer
 
-Deck sekarang 7 slide dengan footer `0X / 07`. Kalau menambah slide “Kendala & Solusi”:
+Deck tetap **7 slide**. Jangan menambah slide “Kendala & Solusi” — struktur tugas hanya 1–6 lalu Demo Aplikasi (disebut poin 8 di instruksi).
 
 - Slide 1–6 tetap.
-- Slide 7 = Kendala & Solusi.
-- Slide 8 = Demo Aplikasi.
-- Ubah semua footer menjadi `0X / 08`.
-
-Ini membuat urutan sesuai instruksi yang meminta **Demo Aplikasi di poin 8**.
-
-Kalau dosen tidak mensyaratkan nomor persis, minimal ubah judul slide terakhir menjadi **“Demo Aplikasi (8)”** dan footer tetap konsisten.
+- Slide 7 = Demo Aplikasi.
+- Footer tetap `0X / 07`.
+- Kasus debugging dimasukkan ke slide 6 (Logging), bukan slide terpisah.
 
 ---
 
@@ -382,12 +356,12 @@ Redeploy backend. Setelah itu:
 - Ambil screenshot production dan simpan sebagai `review/prod-admin-logs-current.png`.
 - Ganti `admin-logs-viewer.png` dengan screenshot production ini kalau sudah tersedia.
 
-### 3. Ambil screenshot dashboard Vercel terbaru
+### 3. Screenshot dashboard Vercel — sudah tersedia
 
-Simpan sebagai `review/vercel-deployment-current.png`:
+Gunakan file berikut:
 
-- Project frontend: status **Ready**, production, commit terbaru.
-- Project backend: status **Ready**, production, commit terbaru.
+- `review/vercel-deployment-frontend-current.png` — frontend, status **Ready**, production, commit `76752f3`.
+- `review/vercel-deployment-backend-current.png` — backend, status **Ready**, production, domain `job-track-be.vercel.app`.
 
 ### 4. Export dan cek akhir
 
@@ -395,7 +369,7 @@ Simpan sebagai `review/vercel-deployment-current.png`:
 - Kalau pakai Canva: pastikan link **Anyone with the link can view**.
 - Cek semua link bisa diklik: frontend, backend, `/docs`, GitHub Actions.
 - Jangan tampilkan token, service role key, atau password di slide.
-- Cocokkan angka test: 47 frontend + 33 backend.
+- Cocokkan angka test: 47 frontend + 35 backend.
 - Pastikan tidak ada tulisan “demo lokal” atau “masih diperlukan” yang tertinggal.
 
 ---
@@ -406,9 +380,8 @@ Simpan sebagai `review/vercel-deployment-current.png`:
 - [ ] Slide 2: update status production; perbaiki baris Rekruten (CV bukan milik rekruter).
 - [ ] Slide 3: ganti dashboard lokal → `prod-seeker-dashboard.png`; tambah CV + notifikasi + employer CV.
 - [ ] Slide 4: ganti pipeline PR #9 → `ci-latest.png`; tambah YAML; update caption run `46594824468`.
-- [ ] Slide 5: tambah URL backend + screenshot Vercel terbaru.
-- [ ] Slide 6: tambah `admin-logs-viewer.png`, `admin-log-detail.png`, `supabase-app-logs.png`.
-- [ ] Slide 7 baru: 3 kasus debugging nyata (fetch failed, OpenAPI, CORS).
-- [ ] Slide 8: demo production, screenshot `prod-jobs.png`, hapus “demo lokal”.
-- [ ] Footer `0X / 08`.
+- [ ] Slide 5: tambah URL backend + `vercel-deployment-frontend-current.png` + `vercel-deployment-backend-current.png`.
+- [ ] Slide 6: tambah `admin-logs-viewer.png`, `admin-log-detail.png`, `supabase-app-logs.png`, dan 3 kasus debugging.
+- [ ] Slide 7 (demo): screenshot `prod-jobs.png`, hapus “demo lokal”.
+- [ ] Footer tetap `0X / 07`; tidak ada slide “Kendala & Solusi”.
 - [ ] Export PDF/Canva dan cek link.

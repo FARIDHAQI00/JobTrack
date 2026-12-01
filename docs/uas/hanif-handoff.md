@@ -21,7 +21,7 @@ Baseline: branch `main`, commit `0f91041`. Perubahan disiapkan secara lokal; bel
 ## Verifikasi lokal
 
 - Frontend: lint, typecheck, 47 unit test lulus; build dengan `npm run build -- --webpack` lulus.
-- Backend: lint, typecheck, 33 unit/integration test, build lulus.
+- Backend: lint, typecheck, 35 unit/integration test, build lulus.
 - Local demo `/`, `/jobs`, login seeker, dashboard dan profil berhasil. Halaman jobs tidak memiliki horizontal overflow pada viewport 375, 768, 1440 px; tidak ada browser page errors pada alur uji.
 - Docker tidak berjalan pada saat pemeriksaan. pgTAP dan integrasi CV/notification pada database Supabase belum dieksekusi.
 
