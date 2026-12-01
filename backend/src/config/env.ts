@@ -28,11 +28,17 @@ if (!parsed.success) {
 
 const raw = parsed.data;
 
+// Default origin deployment UAS; CORS_ORIGIN tetap bisa menambah/mengganti.
+const defaultCorsOrigins = [
+  "http://localhost:3000",
+  "https://job-track-ivory-omega.vercel.app",
+];
+
 export const env = {
   ...raw,
-  corsOrigins: raw.CORS_ORIGIN.split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  corsOrigins: Array.from(
+    new Set([...raw.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean), ...defaultCorsOrigins])
+  ),
   adminEmails: raw.ADMIN_EMAILS.split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean),
