@@ -155,6 +155,10 @@ docs-blueprint/         # dokumen blueprint & panduan (prd, arsitektur, deployme
 
 > Catatan: pemisahan kode backend (Express API) dilakukan bertahap pada task F-03/F-06. Setelah itu `frontend/` hanya berisi UI + auth client.
 
+Mode Supabase frontend menggunakan REST API lewat `frontend/src/lib/api` dan `NEXT_PUBLIC_API_URL`. Mode demo lokal masih mempertahankan data mock tanpa Supabase. Fitur CV, notifikasi, dan log viewer membutuhkan backend serta migration terbaru. Detail status dan checklist integrasi: [handoff Hanif](docs/uas/hanif-handoff.md).
+
+Draft presentasi UAS: [PPTX](docs/presentation/JobTrack_UAS_Draft.pptx) dan [PDF](docs/presentation/JobTrack_UAS_Draft.pdf). Bukti fitur production yang belum tersedia ditandai pada slide.
+
 ## Dokumentasi
 
 | Dokumen | Isi |

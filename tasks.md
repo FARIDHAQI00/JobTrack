@@ -12,6 +12,8 @@
 > - **Hanif:** backend **dan** frontend 2 fitur baru — CV upload (H-08 backend, H-09 frontend) dan notifikasi (H-10 backend, H-11 frontend) — plus **full PPT** (H-16…H-22).
 > - Frontend existing (H-01…H-07, H-12…H-15) = Hanif. Backend existing = Farid.
 > - Farid hanya review/integrasi untuk backend 2 fitur baru; bukan pemilik task H-08/H-10.
+>
+> **Update Hanif (1 Des 2026):** implementasi lokal REST API, CV, notifikasi, admin log viewer, test, dan draft PPT/PDF tersedia. Status per task dan bukti yang masih dibutuhkan tercatat di [docs/uas/hanif-handoff.md](docs/uas/hanif-handoff.md). Checkbox final menunggu review dan uji production.
 
 ---
 
