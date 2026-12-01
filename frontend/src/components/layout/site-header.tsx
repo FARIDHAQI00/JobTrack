@@ -15,6 +15,7 @@ import {
 import { UserMenu } from "@/features/auth/components/user-menu";
 import { cn } from "@/lib/utils";
 import type { SessionUser } from "@/lib/auth/types";
+import { NotificationBell } from "@/features/notifications/notification-bell";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
@@ -76,7 +77,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
         <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
           {user ? (
-            <UserMenu user={user} />
+            <><NotificationBell /><UserMenu user={user} /></>
           ) : (
             <>
               <Button variant="ghost" size="lg" asChild>
@@ -89,12 +90,13 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           )}
         </div>
 
+        {user && <div className="ml-auto lg:hidden"><NotificationBell /></div>}
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button
               variant="ghost"
               size="icon-lg"
-              className="ml-auto lg:hidden"
+              className={cn("lg:hidden", !user && "ml-auto")}
               aria-label="Buka menu"
             >
               <Menu />

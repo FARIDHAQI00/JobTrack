@@ -26,6 +26,10 @@ import { JobStatusBadge } from "@/features/jobs/components/job-status-badge";
 import type { Job } from "@/domain/job";
 import { formatDateID } from "@/lib/format";
 import { closeJobAction, deleteJobAction } from "../actions";
+import { browserApiFetch } from "@/lib/api/browser";
+import { jsonRequest } from "@/lib/api/client";
+import { apiErrorMessage } from "@/lib/api/forms";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export interface EmployerJobsListProps {
   jobs: Job[];
@@ -53,7 +57,7 @@ export function EmployerJobsList({
     const { type, job } = pendingAction;
 
     startTransition(async () => {
-      const result =
+      const result = isSupabaseConfigured() ? await browserApiFetch(`/employer/jobs/${encodeURIComponent(job.id)}${type === "close" ? "/close" : ""}`, jsonRequest(type === "close" ? "POST" : "DELETE")).then(() => ({ error: undefined })).catch((e: unknown) => ({ error: apiErrorMessage(e) })) :
         type === "close"
           ? await closeJobAction(job.id)
           : await deleteJobAction(job.id);

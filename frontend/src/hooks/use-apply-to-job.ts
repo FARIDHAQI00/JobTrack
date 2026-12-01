@@ -4,6 +4,9 @@ import { useCallback, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { applyToJobAction } from "@/features/applications/actions";
+import { browserApiFetch } from "@/lib/api/browser";
+import { jsonRequest } from "@/lib/api/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 /**
  * Hook pengiriman lamaran untuk Job Seeker.
@@ -20,8 +23,9 @@ export function useApplyToJob(jobId: string) {
 
   const apply = useCallback(
     (coverLetter: string, onSuccess?: () => void) => {
+      if (isPending) return;
       startTransition(async () => {
-        const result = await applyToJobAction(jobId, coverLetter);
+        const result = isSupabaseConfigured() ? await browserApiFetch(`/seeker/jobs/${encodeURIComponent(jobId)}/apply`, jsonRequest("POST", { coverLetter: coverLetter.trim() || undefined })).then(() => ({ error: undefined })).catch((e: unknown) => ({ error: e instanceof Error ? e.message : "Gagal melamar." })) : await applyToJobAction(jobId, coverLetter);
         if (result.error) {
           toast.error(result.error);
           return;
@@ -31,7 +35,7 @@ export function useApplyToJob(jobId: string) {
         router.refresh();
       });
     },
-    [jobId, router]
+    [jobId, router, isPending]
   );
 
   return { isPending, apply };

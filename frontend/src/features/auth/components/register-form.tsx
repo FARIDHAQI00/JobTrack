@@ -6,8 +6,14 @@ import { AlertCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { USER_ROLE_LABELS, USER_ROLES } from "@/domain/user";
+import { USER_ROLE_LABELS, USER_ROLES, parseUserRole } from "@/domain/user";
 import { registerAction, type RegisterActionState } from "../actions";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { apiFetch } from "@/lib/api/client";
+import { dashboardPathForRole } from "@/lib/auth/access";
+import type { SessionUser } from "@/lib/auth/types";
+import { useRouter } from "next/navigation";
 
 const INITIAL_STATE: RegisterActionState = {};
 
@@ -15,8 +21,26 @@ const INITIAL_STATE: RegisterActionState = {};
  * Form register: data akun, pilihan peran, dan konfirmasi password.
  */
 export function RegisterForm() {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(
-    registerAction,
+    async (previous: RegisterActionState, form: FormData) => {
+      if (!isSupabaseConfigured()) return registerAction(previous, form);
+      const fullName = String(form.get("fullName") ?? "").trim();
+      const email = String(form.get("email") ?? "").trim().toLowerCase();
+      const password = String(form.get("password") ?? "");
+      const role = parseUserRole(form.get("role"));
+      if (!fullName || !role || !/^\S+@\S+\.\S+$/.test(email)) return { error: "Data registrasi tidak lengkap." };
+      if (password.length < 8 || password !== String(form.get("confirmPassword") ?? "")) return { error: "Password minimal 8 karakter dan konfirmasi harus sesuai." };
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { role, full_name: fullName } } });
+      if (error) return { error: "Registrasi gagal. Coba lagi." };
+      if (data.user && (data.user.identities?.length ?? 0) === 0) return { error: "Email sudah terdaftar." };
+      if (!data.session) return { info: "Akun dibuat. Periksa email untuk konfirmasi sebelum masuk." };
+      try {
+        const { data: me } = await apiFetch<{ user: SessionUser }>("/auth/me", {}, data.session.access_token);
+        router.push(dashboardPathForRole(me.user.role)); router.refresh(); return {};
+      } catch { await supabase.auth.signOut(); return { error: "Akun dibuat, tetapi sesi gagal diverifikasi. Silakan masuk." }; }
+    },
     INITIAL_STATE
   );
 

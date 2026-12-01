@@ -16,6 +16,8 @@ import { JobSearchInput } from "@/features/jobs/components/job-search-input";
 import { EMPLOYMENT_TYPES, type EmploymentType } from "@/domain/job";
 import { filterJobs, uniqueValues } from "@/lib/job-filters";
 import { getJobRepository } from "@/repositories";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { listJobsPage } from "@/lib/api/data";
 
 export const metadata: Metadata = {
   title: "Lowongan",
@@ -41,10 +43,10 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
   const employmentType: EmploymentType | undefined = EMPLOYMENT_TYPES.find(
     (type) => type === typeParam
   );
-  const requestedPage = Math.max(1, Number(getParam("halaman") ?? 1) || 1);
+  const requestedPage = Math.max(1, Math.floor(Number(getParam("halaman") ?? 1) || 1));
 
   const repository = getJobRepository();
-  const allJobs = await repository.findAll();
+  const [allJobs, apiPage] = await Promise.all([repository.findAll(), isSupabaseConfigured() ? listJobsPage({ query, category, location, employmentType }, requestedPage, PAGE_SIZE) : null]);
   const openJobs = allJobs.filter((job) => job.status === "OPEN");
   const filteredJobs = filterJobs(openJobs, {
     query,
@@ -53,9 +55,10 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
     employmentType,
   });
 
-  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / PAGE_SIZE));
+  const total = apiPage?.meta?.total ?? filteredJobs.length;
+  const totalPages = Math.max(1, apiPage?.meta?.totalPages ?? Math.ceil(total / PAGE_SIZE));
   const currentPage = Math.min(requestedPage, totalPages);
-  const pageJobs = filteredJobs.slice(
+  const pageJobs = apiPage ? (currentPage === requestedPage ? apiPage.data : (await listJobsPage({ query, category, location, employmentType }, currentPage, PAGE_SIZE)).data) : filteredJobs.slice(
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE
   );
@@ -85,7 +88,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
             Cari lowongan
           </h1>
           <p className="max-w-[58ch] text-sm leading-6 text-muted-foreground sm:text-base">
-            {filteredJobs.length} lowongan ditemukan
+            {total} lowongan ditemukan
             {query ? ` untuk “${query}”` : ""}. Gunakan filter untuk mempersempit pilihan.
           </p>
         </div>

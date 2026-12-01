@@ -19,6 +19,9 @@ import {
   type ApplicationStatus,
 } from "@/domain/status";
 import { getSessionUser } from "@/lib/auth/service";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { serverApiFetch } from "@/lib/api/server";
+import type { EmployerDashboard } from "@/lib/api/types";
 import { initials } from "@/lib/initials";
 import { formatDateID } from "@/lib/format";
 import {
@@ -35,13 +38,14 @@ export default async function EmployerDashboardPage() {
     redirect("/login");
   }
 
-  const [company, jobs] = await Promise.all([
+  const apiDashboard = isSupabaseConfigured() ? (await serverApiFetch<EmployerDashboard>("/employer/dashboard")).data : null;
+  const [company, jobs] = apiDashboard ? [apiDashboard.company, apiDashboard.jobs] as const : await Promise.all([
     getCompanyRepository().getByUserId(user.id),
     getJobService().listJobsForEmployer(user.id),
   ]);
   const applicationService = getApplicationService();
 
-  const applicantsByJob = await Promise.all(
+  const applicantsByJob = apiDashboard ? [] : await Promise.all(
     jobs.map(async (job) => ({
       job,
       granted: await applicationService.listApplicantsForJob(user.id, job.id),
@@ -57,15 +61,16 @@ export default async function EmployerDashboardPage() {
       : []
   );
 
-  const activeJobs = jobs.filter((job) => job.status === "OPEN").length;
-  const interviewCount = allApplicants.filter(
+  const totalApplicants = apiDashboard?.stats.totalApplicants ?? allApplicants.length;
+  const activeJobs = apiDashboard?.stats.activeJobs ?? jobs.filter((job) => job.status === "OPEN").length;
+  const interviewCount = apiDashboard?.stats.interviewCount ?? allApplicants.filter(
     (entry) => entry.applicant.status === "INTERVIEW"
   ).length;
-  const acceptedCount = allApplicants.filter(
+  const acceptedCount = apiDashboard?.stats.acceptedCount ?? allApplicants.filter(
     (entry) => entry.applicant.status === "ACCEPTED"
   ).length;
 
-  const pipelineStages: PipelineStage[] = APPLICATION_STATUS_FLOW.map(
+  const pipelineStages: PipelineStage[] = apiDashboard?.pipeline ?? APPLICATION_STATUS_FLOW.map(
     (status) => ({
       status: status as ApplicationStatus,
       count: allApplicants.filter((entry) => entry.applicant.status === status)
@@ -73,14 +78,14 @@ export default async function EmployerDashboardPage() {
     })
   );
 
-  const recentApplicants = allApplicants
+  const recentApplicants = apiDashboard ? apiDashboard.recentApplicants.flatMap(({ job, applicant }) => job ? [{ job, applicant }] : []) : allApplicants
     .slice()
     .sort((a, b) =>
       b.applicant.appliedAt.localeCompare(a.applicant.appliedAt)
     )
     .slice(0, 5);
 
-  const interviewApplicants = allApplicants.filter(
+  const interviewApplicants = apiDashboard ? apiDashboard.interviewApplicants.flatMap(({ job, applicant }) => job ? [{ job, applicant }] : []) : allApplicants.filter(
     (entry) => entry.applicant.status === "INTERVIEW"
   );
 
@@ -136,7 +141,7 @@ export default async function EmployerDashboardPage() {
         />
         <KPIStatCard
           label="Total Pelamar"
-          value={String(allApplicants.length)}
+          value={String(totalApplicants)}
           icon={Users}
         />
         <KPIStatCard
@@ -156,7 +161,7 @@ export default async function EmployerDashboardPage() {
           title="Hiring Pipeline"
           description="Distribusi kandidat per tahap rekrutmen."
         >
-          {allApplicants.length > 0 ? (
+          {totalApplicants > 0 ? (
             <HiringPipeline stages={pipelineStages} />
           ) : (
             <p className="text-sm text-muted-foreground">
@@ -225,9 +230,9 @@ export default async function EmployerDashboardPage() {
               const entry = applicantsByJob.find(
                 (candidate) => candidate.job.id === job.id
               );
-              const count = entry?.granted.ok
+              const count = apiDashboard?.applicantsByJob.find((item) => item.jobId === job.id)?.count ?? (entry?.granted.ok
                 ? entry.granted.applicants.length
-                : 0;
+                : 0);
               return (
                 <li
                   key={job.id}

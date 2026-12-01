@@ -8,6 +8,8 @@ import {
   setDemoSession,
 } from "./demo-session";
 import type { AuthResult, SessionUser, SignInResult, SignUpResult } from "./types";
+import { serverApiFetch } from "@/lib/api/server";
+import { ApiError, apiFetch } from "@/lib/api/client";
 
 /**
  * True saat Supabase belum dikonfigurasi; auth berjalan dalam mode demo
@@ -15,23 +17,6 @@ import type { AuthResult, SessionUser, SignInResult, SignUpResult } from "./type
  */
 export function isDemoAuthMode(): boolean {
   return !isSupabaseConfigured();
-}
-
-interface JobtrackMetadata {
-  role: UserRole;
-  fullName?: string;
-}
-
-function readMetadata(user: {
-  user_metadata?: Record<string, unknown> | null;
-}): JobtrackMetadata {
-  const metadata = (user.user_metadata ?? {}) as Record<string, unknown>;
-  const role = metadata.role;
-  const fullName = metadata.full_name;
-  return {
-    role: role === "EMPLOYER" ? "EMPLOYER" : "JOB_SEEKER",
-    fullName: typeof fullName === "string" ? fullName : undefined,
-  };
 }
 
 /**
@@ -51,13 +36,12 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     return null;
   }
 
-  const metadata = readMetadata(user);
-  return {
-    id: user.id,
-    email: user.email ?? "",
-    role: metadata.role,
-    fullName: metadata.fullName,
-  };
+  try {
+    return (await serverApiFetch<{ user: SessionUser }>("/auth/me")).data.user;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return null;
+    throw error;
+  }
 }
 
 /**
@@ -105,7 +89,13 @@ export async function signInWithPassword(
     return { ok: false, error: "Email atau password salah." };
   }
 
-  return { ok: true, role: readMetadata(data.user).role };
+  try {
+    const me = await apiFetch<{ user: SessionUser }>("/auth/me", {}, data.session?.access_token);
+    return { ok: true, role: me.data.user.role };
+  } catch {
+    await supabase.auth.signOut();
+    return { ok: false, error: "Gagal memverifikasi akun melalui API." };
+  }
 }
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, Bell, FileText } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,6 +54,8 @@ export function UserMenu({ user }: UserMenuProps) {
             Dashboard
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild><Link href="/notifications"><Bell aria-hidden="true" />Notifikasi</Link></DropdownMenuItem>
+        {user.isAdmin && <DropdownMenuItem asChild><Link href="/admin/logs"><FileText aria-hidden="true" />Logs</Link></DropdownMenuItem>}
         <DropdownMenuSeparator />
         <form action={logoutAction}>
           <DropdownMenuItem asChild>

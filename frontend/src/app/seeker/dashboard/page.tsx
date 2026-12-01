@@ -15,6 +15,9 @@ import { ApplicationStatusBadge } from "@/features/applications/components/appli
 import { JobCard } from "@/features/jobs/components/job-card";
 import { seekerProfileCompleteness } from "@/domain/seeker-profile";
 import { getSessionUser } from "@/lib/auth/service";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { serverApiFetch } from "@/lib/api/server";
+import type { SeekerDashboard } from "@/lib/api/types";
 import {
   getApplicationService,
   getJobRepository,
@@ -30,7 +33,8 @@ export default async function SeekerDashboardPage() {
     redirect("/login");
   }
 
-  const [applications, savedJobs, profile, openJobs] = await Promise.all([
+  const apiDashboard = isSupabaseConfigured() ? (await serverApiFetch<SeekerDashboard>("/seeker/dashboard")).data : null;
+  const [applications, savedJobs, profile, openJobs] = apiDashboard ? [apiDashboard.applications, apiDashboard.savedJobs, apiDashboard.profile, apiDashboard.recommendedJobs] as const : await Promise.all([
     getApplicationService().listMyApplications(user.id),
     getSavedJobRepository().listBySeeker(user.id),
     getSeekerProfileRepository().getByUserId(user.id),
@@ -46,7 +50,7 @@ export default async function SeekerDashboardPage() {
   const appliedJobIds = new Set(
     applications.map((application) => application.jobId)
   );
-  const recommendedJobs = openJobs
+  const recommendedJobs = apiDashboard?.recommendedJobs ?? openJobs
     .filter((job) => !appliedJobIds.has(job.id))
     .slice(0, 3);
 

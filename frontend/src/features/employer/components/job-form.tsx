@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { submitEmployerJob, apiErrorMessage } from "@/lib/api/forms";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,8 +45,13 @@ const INITIAL_STATE: JobFormState = {};
  * server action (judul, deskripsi, kategori, lokasi, tipe, rentang gaji).
  */
 export function JobForm({ mode, jobId, defaultValues }: JobFormProps) {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(
-    mode === "create" ? createJobAction : updateJobAction,
+    async (previous: JobFormState, data: FormData) => {
+      if (!isSupabaseConfigured()) return (mode === "create" ? createJobAction : updateJobAction)(previous, data);
+      try { await submitEmployerJob(data, mode === "edit" ? jobId : undefined); toast.success("Lowongan berhasil disimpan."); router.push("/employer/jobs"); router.refresh(); return {}; }
+      catch (error) { return { error: apiErrorMessage(error) }; }
+    },
     INITIAL_STATE
   );
 

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { ProfileForm } from "@/features/seeker/components/profile-form";
+import { CvUpload } from "@/features/seeker/components/cv-upload";
 import { seekerProfileCompleteness } from "@/domain/seeker-profile";
 import { getSessionUser } from "@/lib/auth/service";
 import { getSeekerProfileRepository } from "@/repositories";
@@ -42,6 +43,7 @@ export default async function SeekerProfilePage() {
               <span className="font-medium">{user.email}</span>
             </div>
             <ProfileForm defaultProfile={profile} />
+            <section className="mt-6 grid gap-3 border-t pt-6"><h2 className="font-semibold">Curriculum Vitae</h2><CvUpload /></section>
           </CardContent>
         </Card>
 

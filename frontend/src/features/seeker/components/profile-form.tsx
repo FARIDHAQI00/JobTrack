@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { SeekerProfile } from "@/domain/seeker-profile";
 import { updateProfileAction, type ProfileActionState } from "../actions";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { updateSeekerProfile, apiErrorMessage } from "@/lib/api/forms";
+import { useRouter } from "next/navigation";
 
 export interface ProfileFormProps {
   defaultProfile: SeekerProfile | null;
@@ -20,8 +23,13 @@ const INITIAL_STATE: ProfileActionState = {};
  * Form profil pelamar dengan validasi server dan feedback toast.
  */
 export function ProfileForm({ defaultProfile }: ProfileFormProps) {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(
-    updateProfileAction,
+    async (previous: ProfileActionState, data: FormData) => {
+      if (!isSupabaseConfigured()) return updateProfileAction(previous, data);
+      try { await updateSeekerProfile(data); router.refresh(); return { success: true }; }
+      catch (error) { return { error: apiErrorMessage(error) }; }
+    },
     INITIAL_STATE
   );
 

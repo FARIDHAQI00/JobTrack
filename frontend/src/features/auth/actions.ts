@@ -44,7 +44,7 @@ export async function loginAction(
     return { error: result.error };
   }
 
-  const safeNext = next.startsWith("/") ? next : null;
+  const safeNext = next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : null;
   redirect(safeNext ?? dashboardPathForRole(result.role));
 }
 

@@ -5,6 +5,7 @@ export interface SessionUser {
   email: string;
   role: UserRole;
   fullName?: string;
+  isAdmin?: boolean;
 }
 
 export type SignInResult =

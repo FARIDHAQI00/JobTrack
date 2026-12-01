@@ -40,6 +40,10 @@ import {
 import { formatDateID } from "@/lib/format";
 import { initials } from "@/lib/initials";
 import { updateApplicantStatusAction } from "../actions";
+import { browserApiFetch } from "@/lib/api/browser";
+import { jsonRequest } from "@/lib/api/client";
+import { apiErrorMessage } from "@/lib/api/forms";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export interface ApplicantTableProps {
   applicants: Applicant[];
@@ -66,7 +70,7 @@ export function ApplicantTable({ applicants }: ApplicantTableProps) {
 
   function applyStatus(applicant: Applicant, nextStatus: ApplicationStatus) {
     startTransition(async () => {
-      const result = await updateApplicantStatusAction(
+      const result = isSupabaseConfigured() ? await browserApiFetch(`/employer/applications/${encodeURIComponent(applicant.id)}/status`, jsonRequest("PATCH", { status: nextStatus })).then(() => ({ error: undefined })).catch((e: unknown) => ({ error: apiErrorMessage(e) })) : await updateApplicantStatusAction(
         applicant.id,
         nextStatus
       );
@@ -249,6 +253,12 @@ export function ApplicantTable({ applicants }: ApplicantTableProps) {
                   <span className="text-sm font-medium">Progres</span>
                   <ApplicationTimeline status={detail.status} />
                 </div>
+                {isSupabaseConfigured() && <Button variant="outline" disabled={isPending} onClick={() => startTransition(async () => {
+                  try {
+                    const { data } = await browserApiFetch<{ signedUrl: string }>(`/employer/applications/${encodeURIComponent(detail.id)}/cv`);
+                    window.location.assign(data.signedUrl);
+                  } catch (error) { toast.error(error instanceof Error ? error.message : "CV tidak tersedia."); }
+                })}>Lihat CV kandidat</Button>}
               </div>
             </>
           ) : null}

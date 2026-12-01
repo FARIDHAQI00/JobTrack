@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { Company } from "@/domain/company";
 import { updateCompanyProfileAction, type CompanyProfileState } from "../actions";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { updateEmployerProfile, apiErrorMessage } from "@/lib/api/forms";
+import { useRouter } from "next/navigation";
 
 export interface CompanyProfileFormProps {
   defaultCompany: Company | null;
@@ -22,8 +25,13 @@ const INITIAL_STATE: CompanyProfileState = {};
 export function CompanyProfileForm({
   defaultCompany,
 }: CompanyProfileFormProps) {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(
-    updateCompanyProfileAction,
+    async (previous: CompanyProfileState, data: FormData) => {
+      if (!isSupabaseConfigured()) return updateCompanyProfileAction(previous, data);
+      try { await updateEmployerProfile(data); router.refresh(); return { success: true }; }
+      catch (error) { return { error: apiErrorMessage(error) }; }
+    },
     INITIAL_STATE
   );
 

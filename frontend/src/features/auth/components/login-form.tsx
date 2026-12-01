@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginAction, type LoginActionState } from "../actions";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { apiFetch } from "@/lib/api/client";
+import { dashboardPathForRole } from "@/lib/auth/access";
+import type { SessionUser } from "@/lib/auth/types";
+import { useRouter } from "next/navigation";
 
 export interface LoginFormProps {
   next?: string;
@@ -18,8 +24,21 @@ const INITIAL_STATE: LoginActionState = {};
  * Form login dengan state loading dan pesan error inline.
  */
 export function LoginForm({ next }: LoginFormProps) {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(
-    loginAction,
+    async (previous: LoginActionState, form: FormData) => {
+      if (!isSupabaseConfigured()) return loginAction(previous, form);
+      const supabase = createClient();
+      const email = String(form.get("email") ?? "").trim().toLowerCase();
+      const password = String(form.get("password") ?? "");
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error || !data.session) return { error: "Email atau password salah." };
+      try {
+        const { data: me } = await apiFetch<{ user: SessionUser }>("/auth/me", {}, data.session.access_token);
+        const target = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : dashboardPathForRole(me.user.role);
+        router.push(target); router.refresh(); return {};
+      } catch { await supabase.auth.signOut(); return { error: "Gagal memverifikasi akun. Coba lagi." }; }
+    },
     INITIAL_STATE
   );
 

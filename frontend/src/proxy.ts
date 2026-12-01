@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { UserRole } from "@/domain/user";
 import { canAccessPath, dashboardPathForRole } from "@/lib/auth/access";
+import { apiFetch } from "@/lib/api/client";
+import type { SessionUser } from "@/lib/auth/types";
 import {
   decodeDemoSession,
   DEMO_SESSION_COOKIE,
@@ -50,9 +52,14 @@ export async function proxy(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (user) {
-      authenticated = true;
-      const metadata = user.user_metadata as { role?: string } | null;
-      role = metadata?.role === "EMPLOYER" ? "EMPLOYER" : "JOB_SEEKER";
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        try {
+          const { data } = await apiFetch<{ user: SessionUser }>("/auth/me", {}, session.access_token);
+          authenticated = true;
+          role = data.user.role;
+        } catch { /* Fail closed if the API cannot verify the role. */ }
+      }
     }
   } else {
     const session = decodeDemoSession(

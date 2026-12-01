@@ -4,6 +4,7 @@ import { BriefcaseBusiness } from "lucide-react";
 import { UserMenu } from "@/features/auth/components/user-menu";
 import { NavLinks, type NavItem } from "./nav-links";
 import type { SessionUser } from "@/lib/auth/types";
+import { NotificationBell } from "@/features/notifications/notification-bell";
 
 export interface DashboardShellProps {
   user: SessionUser;
@@ -40,6 +41,8 @@ export function DashboardShell({ user, items, children }: DashboardShellProps) {
             <NavLinks items={items} ariaLabel="Navigasi dashboard" />
           </div>
           <div className="ml-auto flex items-center gap-2">
+            {user.isAdmin && <Link className="text-sm font-medium" href="/admin/logs">Logs</Link>}
+            <NotificationBell />
             <UserMenu user={user} />
           </div>
         </div>

@@ -7,7 +7,7 @@ export type JobDraft = Omit<Job, "id">;
  *
  * Implementasi:
  * - MockJobRepository (Sprint 1, tanpa backend)
- * - SupabaseJobRepository (Sprint 3, supabase-js + RLS)
+ * - REST API untuk mode Supabase (UAS, melalui lib/api/data.ts).
  */
 export interface JobRepository {
   findAll(filters?: JobFilters): Promise<Job[]>;
