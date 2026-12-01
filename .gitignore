@@ -11,6 +11,7 @@ next-env.d.ts
 # production
 build
 dist/
+backend/api/openapi.yaml
 
 # misc
 .DS_Store

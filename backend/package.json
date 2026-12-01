@@ -8,6 +8,7 @@
     "predev": "node ../scripts/sync-env.mjs",
     "env:sync": "node ../scripts/sync-env.mjs",
     "check:supabase": "node scripts/check-supabase.cjs",
+    "prebuild": "node scripts/copy-openapi.cjs",
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
