@@ -135,12 +135,12 @@ export default async function SeekerDashboardPage() {
 
         <DashboardSection
           title="Interview Mendatang"
-          description="Jadwal interview dari Employer."
+          description="Jadwal interview dari Organisasi."
         >
           <div className="grid gap-3 text-center">
             <p className="text-sm text-muted-foreground">
               Belum ada jadwal interview. Status akan muncul di sini setelah
-              employer menjadwalkan interview.
+              organisasi menjadwalkan interview.
             </p>
             <Button variant="outline" asChild>
               <Link href="/seeker/applications">Pantau status lamaran</Link>

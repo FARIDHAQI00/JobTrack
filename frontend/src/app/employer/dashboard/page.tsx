@@ -30,7 +30,7 @@ import {
   getJobService,
 } from "@/repositories";
 
-export const metadata: Metadata = { title: "Dashboard Employer" };
+export const metadata: Metadata = { title: "Dashboard Organisasi" };
 
 export default async function EmployerDashboardPage() {
   const user = await getSessionUser();
@@ -106,7 +106,7 @@ export default async function EmployerDashboardPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-2">
           <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Halo, {company?.name ?? "Employer"}!
+            Halo, {company?.name ?? "Organisasi"}!
           </h1>
           <p className="max-w-[60ch] leading-6 text-muted-foreground">
             Ringkasan lowongan dan kandidat perusahaanmu.

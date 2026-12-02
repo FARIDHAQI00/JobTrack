@@ -3,7 +3,7 @@ export type UserRole = (typeof USER_ROLES)[number];
 
 export const USER_ROLE_LABELS: Record<UserRole, string> = {
   JOB_SEEKER: "Job Seeker",
-  EMPLOYER: "Employer",
+  EMPLOYER: "Organisasi",
 };
 
 export const USER_ROLE_DASHBOARD: Record<UserRole, string> = {

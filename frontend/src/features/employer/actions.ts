@@ -123,7 +123,7 @@ export async function createJobAction(
 ): Promise<JobFormState> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk membuat lowongan." };
+    return { error: "Masuk sebagai Organisasi untuk membuat lowongan." };
   }
 
   const parsed = parseJobForm(formData);
@@ -149,7 +149,7 @@ export async function updateJobAction(
 ): Promise<JobFormState> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk mengubah lowongan." };
+    return { error: "Masuk sebagai Organisasi untuk mengubah lowongan." };
   }
 
   const jobId = String(formData.get("jobId") ?? "");
@@ -179,7 +179,7 @@ export async function closeJobAction(
 ): Promise<EmployerActionResult> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk menutup lowongan." };
+    return { error: "Masuk sebagai Organisasi untuk menutup lowongan." };
   }
 
   const result = await getJobService().closeJob(user.id, jobId);
@@ -199,7 +199,7 @@ export async function deleteJobAction(
 ): Promise<EmployerActionResult> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk menghapus lowongan." };
+    return { error: "Masuk sebagai Organisasi untuk menghapus lowongan." };
   }
 
   const result = await getJobService().deleteJob(user.id, jobId);
@@ -220,7 +220,7 @@ export async function updateApplicantStatusAction(
 ): Promise<EmployerActionResult> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk mengubah status." };
+    return { error: "Masuk sebagai Organisasi untuk mengubah status." };
   }
 
   const status = APPLICATION_STATUSES.find(
@@ -254,7 +254,7 @@ export async function updateCompanyProfileAction(
 ): Promise<CompanyProfileState> {
   const user = await requireEmployer();
   if (!user) {
-    return { error: "Masuk sebagai Employer untuk mengubah profil." };
+    return { error: "Masuk sebagai Organisasi untuk mengubah profil." };
   }
 
   const name = String(formData.get("name") ?? "").trim();

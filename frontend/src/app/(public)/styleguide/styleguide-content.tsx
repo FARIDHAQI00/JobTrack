@@ -196,7 +196,7 @@ export function StyleguideContent() {
 
         <DashboardSection
           title="Hiring Pipeline"
-          description="Ringkasan kandidat per tahap untuk Employer."
+          description="Ringkasan kandidat per tahap untuk Organisasi."
         >
           <HiringPipeline
             stages={[

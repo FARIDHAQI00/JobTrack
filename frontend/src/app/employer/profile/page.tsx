@@ -52,7 +52,7 @@ export default async function EmployerProfilePage() {
               sebelum melamar.
             </p>
             <p>
-              Satu akun employer mewakili satu perusahaan, sesuai desain data
+              Satu akun organisasi mewakili satu perusahaan, sesuai desain data
               JobTrack.
             </p>
           </CardContent>

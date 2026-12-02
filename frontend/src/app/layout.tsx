@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | JobTrack",
   },
   description:
-    "Mini job portal yang mempertemukan Job Seeker dan Employer, dari melamar sampai memantau status rekrutmen.",
+    "Mini job portal yang mempertemukan Job Seeker dan Organisasi, dari melamar sampai memantau status rekrutmen.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

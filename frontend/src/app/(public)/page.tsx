@@ -223,12 +223,12 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 max-w-[58ch] text-sm leading-6 text-muted-foreground sm:text-base">
               Terbitkan posisi yang tersedia, tinjau pelamar, dan perbarui status
-              rekrutmen melalui dashboard Employer.
+              rekrutmen melalui dashboard Organisasi.
             </p>
           </div>
           <Button size="lg" className="brand-gradient h-11 w-fit rounded-full px-5 text-primary-foreground" asChild>
             <Link href="/register">
-              Buat akun Employer
+              Buat akun Organisasi
               <ArrowRight aria-hidden="true" />
             </Link>
           </Button>

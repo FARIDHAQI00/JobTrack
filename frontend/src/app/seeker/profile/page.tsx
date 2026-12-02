@@ -26,7 +26,7 @@ export default async function SeekerProfilePage() {
           Profil Saya
         </h1>
         <p className="max-w-[60ch] leading-6 text-muted-foreground">
-          Profil yang lengkap membantu employer mengenalimu lebih cepat.
+          Profil yang lengkap membantu organisasi mengenalimu lebih cepat.
         </p>
       </header>
 
@@ -61,7 +61,7 @@ export default async function SeekerProfilePage() {
             />
             <p className="text-sm text-muted-foreground">
               Isi nama, headline, bio, lokasi, dan telepon agar profilmu tampil
-              utuh di mata employer.
+              utuh di mata organisasi.
             </p>
           </CardContent>
         </Card>

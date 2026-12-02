@@ -34,7 +34,7 @@ export default async function RegisterPage() {
               Mulai dari peluang yang tepat.
             </p>
             <p className="mt-5 max-w-[48ch] leading-7 text-muted-foreground">
-              Buat akun sebagai pencari kerja atau employer, lalu kelola proses
+              Buat akun sebagai pencari kerja atau organisasi, lalu kelola proses
               rekrutmen di JobTrack.
             </p>
             <div className="mt-9 grid gap-4 border-l-2 border-primary/30 pl-5">
@@ -52,7 +52,7 @@ export default async function RegisterPage() {
               </p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">Pencari kerja · Employer</p>
+          <p className="text-xs text-muted-foreground">Pencari kerja · Organisasi</p>
         </section>
 
         <section className="flex items-center justify-center px-4 py-10 sm:px-6 lg:px-10">
